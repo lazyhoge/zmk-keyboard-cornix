@@ -1,0 +1,60 @@
+# config/cornix.keymap から印刷用の配列図を作り、keymap-drawing ブランチに置く。
+# main に図を commit しないのは、手元の main が CI の commit で遅れて push が詰まるのを避けるため。
+# 見る場所: https://github.com/lazyhoge/zmk-keyboard-cornix/tree/keymap-drawing
+name: Draw keymap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - config/cornix.keymap
+      - config/cornix.json
+      - config/includes/**
+      - keymap-drawer/**
+      - scripts/draw-keymap.sh
+      - .github/workflows/keymap-drawing.yml
+  workflow_dispatch:
+
+concurrency:
+  group: keymap-drawing
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-dejavu-core fonts-noto-cjk
+          # 手元の nixpkgs と同じ版に揃える
+          pip install keymap-drawer==0.23.0
+      - name: Draw
+        run: scripts/draw-keymap.sh out
+      - name: Publish to keymap-drawing branch
+        env:
+          SRC_SHA: ${{ github.sha }}
+        run: |
+          cd out
+          cat > README.md <<MD
+          # Cornix キーマップ
+
+          [config/cornix.keymap](https://github.com/${GITHUB_REPOSITORY}/blob/${SRC_SHA}/config/cornix.keymap)（${SRC_SHA::7}）から自動生成。
+
+          - 印刷用（A4 横 2 ページ）: [cornix.pdf](cornix.pdf)
+          - 画像: [cornix.svg](cornix.svg) / [cornix.png](cornix.png)
+
+          ![keymap](cornix.svg)
+          MD
+          git init -q -b keymap-drawing
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md cornix.pdf cornix.svg cornix.png cornix.yaml
+          git commit -qm "keymap: ${SRC_SHA::7} の配列図"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" keymap-drawing

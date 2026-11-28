@@ -1,0 +1,98 @@
+# keymap-drawer の設定。scripts/draw-keymap.sh が config/cornix.keymap から配列図を作るときに読む。
+# 凡例は raw_binding_map でバインディングの文字列ごとに置き換える（zmk_keycode_map を書くと既定の表が丸ごと消えるため使わない）。
+draw_config:
+  n_columns: 2
+  key_w: 60
+  key_h: 52
+  combo_w: 34
+  combo_h: 22
+  separate_combo_diagrams: true
+  combo_diagrams_scale: 3
+  footer_text: 'config/cornix.keymap から自動生成（scripts/draw-keymap.sh）'
+  svg_extra_style: |
+    text { font-family: "DejaVu Sans", "Noto Sans CJK JP", sans-serif; }
+parse_config:
+  trans_legend: {t: '▽', type: trans}
+  raw_binding_map:
+    '&kp TAB': Tab
+    '&kp LCTRL': Ctrl
+    '&kp LEFT_SHIFT': Shift
+    '&kp LGUI': Win
+    '&kp RIGHT_GUI': Win
+    '&kp LEFT_GUI': Win
+    '&kp LEFT_ALT': Alt
+    '&kp RIGHT_ALT': AltGr
+    '&kp SPACE': Space
+    '&kp ENTER': Enter
+    '&kp ESCAPE': Esc
+    '&kp K_PLAY_PAUSE': Play
+    '&kp CAPSLOCK': Caps
+    '&kp K_SCROLL_UP': Scroll↑
+    '&shift_backspace': {t: BkSp, s: Del}
+    '&shift_Parenthesis': {t: '(', s: ')'}
+    '&shift_brace': {t: '{', s: '}'}
+    '&shift_bracket': {t: '[', s: ']'}
+    '&shift_than': {t: '<', s: '>'}
+    '&lt 2 ESCAPE': {t: Esc, h: num}
+    '&kp KP_NUMLOCK': NumLk
+    '&kp KP_ENTER': Enter
+    '&kp KP_PLUS': '+'
+    '&kp KP_MINUS': '-'
+    '&kp KP_MULTIPLY': '*'
+    '&kp KP_DIVIDE': /
+    '&kp KP_DOT': .
+    '&kp UP_ARROW': ↑
+    '&kp DOWN_ARROW': ↓
+    '&kp LEFT_ARROW': ←
+    '&kp RIGHT_ARROW': →
+    '&kp PAGE_UP': PgUp
+    '&kp PAGE_DOWN': PgDn
+    '&kp HOME': Home
+    '&kp END': End
+    '&mkp MB1': L Click
+    '&mkp MB3': M Click
+    '&mmv MOVE_UP': Mouse↑
+    '&mmv MOVE_DOWN': Mouse↓
+    '&mmv MOVE_LEFT': Mouse←
+    '&mmv MOVE_RIGHT': Mouse→
+    '&msc SCRL_UP': Wheel↑
+    '&msc SCRL_DOWN': Wheel↓
+    '&bt_clr_hold BT_CLR_CMD 0': {t: BT CLR, h: 1s 長押}
+    '&bt BT_SEL 0': {t: BT 0, h: 選ぶだけ}
+    '&bt BT_SEL 1': {t: BT 1, h: 選ぶだけ}
+    '&bt BT_SEL 2': {t: BT 2, h: 選ぶだけ}
+    '&bt BT_SEL 3': {t: BT 3, h: 選ぶだけ}
+    '&bt BT_SEL 4': {t: BT 4, h: 選ぶだけ}
+    '&bt BT_DISC 0': {t: 切断 0}
+    '&bt BT_DISC 1': {t: 切断 1}
+    '&bt BT_DISC 2': {t: 切断 2}
+    '&bt BT_DISC 3': {t: 切断 3}
+    '&bt BT_DISC 4': {t: 切断 4}
+    '&bt_ble 0': {t: BLE 0, h: 自宅PC}
+    '&bt_ble 1': {t: BLE 1, h: Fold5}
+    '&bt_ble 2': {t: BLE 2, h: 会社PC}
+    '&bt_ble 3': {t: BLE 3}
+    '&bt_ble 4': {t: BLE 4}
+    '&out OUT_USB': USB
+    '&ext_power EP_TOG': {t: ExtPwr, h: toggle}
+    '&to 0': {t: Base, h: に戻る}
+    '&kp K_POWER': Power
+    '&kp C_AL_FILE_BROWSER': Files
+    '&kp C_AL_TEXT_EDITOR': Editor
+    '&kp K_CALCULATOR': Calc
+    '&kp K_SCREENSAVER': Lock
+    '&printscreen_win': {t: Snip, h: Win+Sft+S}
+    '&kp LANGUAGE_1': かな
+    '&kp LANGUAGE_2': 英数
+    '&kp KP_N0': '0'
+    '&kp KP_N1': '1'
+    '&kp KP_N2': '2'
+    '&kp KP_N3': '3'
+    '&kp KP_N4': '4'
+    '&kp KP_N5': '5'
+    '&kp KP_N6': '6'
+    '&kp KP_N7': '7'
+    '&kp KP_N8': '8'
+    '&kp KP_NUMBER_6': '6'
+    '&kp KP_NUMBER_9': '9'
+    '&kp KP_NUMBER_3': '3'
