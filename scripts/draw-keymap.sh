@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# config/cornix.keymap から印刷用の配列図（画面用の SVG・PNG と、A4 横 2 ページの PDF）を作る。
+# config/cornix.keymap から印刷用の配列図（画面用の SVG・PNG と、A4 横 3 ページの PDF）を作る。
 # 使い方: scripts/draw-keymap.sh <出力先ディレクトリ>
 # 要るもの: keymap（keymap-drawer）、rsvg-convert（librsvg）
 #   手元では: nix shell nixpkgs#keymap-drawer nixpkgs#librsvg -c scripts/draw-keymap.sh out
@@ -25,9 +25,9 @@ done
 keymap -c "$cfg" draw "$out/cornix.yaml" -j "$root/config/cornix.json" \
   --select-layers "${layers[@]}" >"$out/cornix.svg"
 
-# 印刷用は A4 横 2 ページに分け、キーを大きく刷る（1 枚に全部だとキーが 7mm 角ほどになる）。
-# 2 枚目に Base が無いと Base のコンボが消えるので、コンボは 1 枚目に載る。
-pages=("Base num Symbols Navi" "Onishi Mouse Adjust appswin")
+# 印刷用は A4 横 3 ページに分け、キーを大きく刷る（1 枚に全部だとキーが 7mm 角ほどになる）。
+# 大西は別の紙に刷る。コンボは、その紙に載るレイヤーで効くものだけが載る。
+pages=("Base num Symbols Navi" "Mouse Adjust appswin" "Onishi")
 svgs=()
 for i in "${!pages[@]}"; do
   read -ra sel <<<"${pages[$i]}"

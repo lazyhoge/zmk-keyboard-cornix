@@ -47,7 +47,7 @@ jobs:
 
           [config/cornix.keymap](https://github.com/${GITHUB_REPOSITORY}/blob/${SRC_SHA}/config/cornix.keymap)（${SRC_SHA::7}）から自動生成。
 
-          - 印刷用（A4 横 2 ページ）: [cornix.pdf](cornix.pdf)
+          - 印刷用（A4 横 3 ページ）: [cornix.pdf](cornix.pdf)
           - 画像: [cornix.svg](cornix.svg) / [cornix.png](cornix.png)
 
           ![keymap](cornix.svg)
