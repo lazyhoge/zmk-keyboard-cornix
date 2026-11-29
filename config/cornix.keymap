@@ -257,37 +257,108 @@
         adjust_thumbs {
             bindings = <&mo 6>;
             key-positions = <41 42>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         gui_right {
             bindings = <&kp RIGHT_GUI>;
             key-positions = <21 46>;
+            layers = <0 2 3 4 5 6 7 8>;
         };
 
         gui_left {
             bindings = <&kp LEFT_GUI>;
             key-positions = <41 14>;
+            layers = <0 2 3 4 5 6 7 8>;
         };
 
         ctrl_right {
             bindings = <&kp LCTRL>;
             key-positions = <45 21>;
+            layers = <0 2 3 4 5 6 7 8>;
         };
 
         ctrl_left {
             bindings = <&kp LCTRL>;
             key-positions = <42 14>;
+            layers = <0 2 3 4 5 6 7 8>;
         };
 
         alt_right {
             bindings = <&kp RIGHT_ALT>;
             key-positions = <44 21>;
+            layers = <0 2 3 4 5 6 7 8>;
         };
 
         alt_left {
             bindings = <&kp LEFT_ALT>;
             key-positions = <14 43>;
+            layers = <0 2 3 4 5 6 7 8>;
+        };
+
+        // Onishi (layer 1). The QWERTY positions for eisu/kana would fire on "io" and "ts",
+        // so they sit one row lower (X+V, D+J). The rest need 150 ms of idle so that
+        // rolls such as "i" + space do not turn into modifiers.
+
+        on_eisu {
+            bindings = <&kp LANGUAGE_2>;
+            key-positions = <26 28>;
+            layers = <1>;
+        };
+
+        on_kana {
+            bindings = <&kp LANGUAGE_1>;
+            key-positions = <33 35>;
+            layers = <1>;
+        };
+
+        on_esc {
+            bindings = <&kp ESC>;
+            key-positions = <2 4>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        on_gui_right {
+            bindings = <&kp RIGHT_GUI>;
+            key-positions = <21 46>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        on_gui_left {
+            bindings = <&kp LEFT_GUI>;
+            key-positions = <41 14>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        on_ctrl_right {
+            bindings = <&kp LCTRL>;
+            key-positions = <45 21>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        on_ctrl_left {
+            bindings = <&kp LCTRL>;
+            key-positions = <42 14>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        on_alt_right {
+            bindings = <&kp RIGHT_ALT>;
+            key-positions = <44 21>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
+        };
+
+        on_alt_left {
+            bindings = <&kp LEFT_ALT>;
+            key-positions = <14 43>;
+            layers = <1>;
+            require-prior-idle-ms = <150>;
         };
     };
 
@@ -332,10 +403,11 @@
         };
 
         ONISHI {
+            display-name = "Onishi";
             bindings = <
 &trans  &kp Q   &kp L   &kp U   &kp COMMA  &kp DOT                    &kp F   &kp W   &kp R   &kp Y   &kp P   &kp FSLH
 &trans  &kp E   &kp I   &kp A   &kp O      &kp MINUS                  &kp K   &kp T   &kp N   &kp S   &kp H   &trans
-&trans  &kp Z   &kp X   &kp C   &kp V      &kp SEMI   &trans  &trans  &kp G   &kp D   &kp M   &kp H   &kp B   &trans
+&trans  &kp Z   &kp X   &kp C   &kp V      &kp SEMI   &trans  &trans  &kp G   &kp D   &kp M   &kp J   &kp B   &trans
 &trans  &trans  &trans  &trans  &trans     &trans                     &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
@@ -395,12 +467,13 @@
 
             // Hold mo 6 (bottom-left corner) or press num + Symbols with the left thumb.
             // Profiles: 0 = this PC (hm-wks-01), 1 = Galaxy Z Fold5, 2 = work laptop.
-            // | CLR(1s) | BT0  | BT1  | BT2  | BT3  | BT4  |   | TO 0  |       |       |       | EXTPWR |      |
+            // | CLR(1s) | BT0  | BT1  | BT2  | BT3  | BT4  |   | TO 0  | TO 1  |       |       | EXTPWR |      |
             // |         | DIS0 | DIS1 | DIS2 | DIS3 | DIS4 |   | BLE0  | BLE1  | BLE2  | BLE3  | BLE4   | USB  |
             // BLEn = output to Bluetooth and select profile n. USB = output to USB. The left BTn only selects the profile.
+            // TO 0 = QWERTY, TO 1 = Onishi (back to QWERTY at power-on).
 
             bindings = <
-&bt_clr_hold BT_CLR_CMD 0  &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                   &to 0      &none      &none      &none      &ext_power EP_TOG  &none
+&bt_clr_hold BT_CLR_CMD 0  &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                   &to 0      &to 1      &none      &none      &ext_power EP_TOG  &none
 &none                      &bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4                  &bt_ble 0  &bt_ble 1  &bt_ble 2  &bt_ble 3  &bt_ble 4          &out OUT_USB
 &none                      &none          &none          &none          &none          &none          &trans  &trans  &none      &none      &none      &none      &none              &none
 &none                      &none          &none          &none          &none          &none                          &none      &none      &none      &none      &none              &none
