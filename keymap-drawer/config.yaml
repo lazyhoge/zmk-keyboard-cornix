@@ -76,6 +76,7 @@ parse_config:
     '&out OUT_USB': USB
     '&ext_power EP_TOG': {t: ExtPwr, h: toggle}
     '&to 0': {t: Base, h: に戻る}
+    '&to 1': {t: 大西, h: に切替}
     '&kp K_POWER': Power
     '&kp C_AL_FILE_BROWSER': Files
     '&kp C_AL_TEXT_EDITOR': Editor

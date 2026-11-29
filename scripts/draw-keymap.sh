@@ -11,9 +11,9 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 cfg="$root/keymap-drawer/config.yaml"
 mkdir -p "$out"
 
-# 印刷するレイヤー。ONISHI と layer_8 はどのキーからも入れないので載せない。
+# 印刷するレイヤー。layer_8 はどのキーからも入れないので載せない。
 # 入れる経路ができたらここに足す（--select-layers は display-name、無ければノード名で指定する）。
-layers=(Base num Symbols Navi Mouse Adjust appswin)
+layers=(Base num Symbols Navi Onishi Mouse Adjust appswin)
 
 keymap -c "$cfg" parse -z "$root/config/cornix.keymap" >"$out/cornix.yaml"
 
@@ -27,7 +27,7 @@ keymap -c "$cfg" draw "$out/cornix.yaml" -j "$root/config/cornix.json" \
 
 # 印刷用は A4 横 2 ページに分け、キーを大きく刷る（1 枚に全部だとキーが 7mm 角ほどになる）。
 # 2 枚目に Base が無いと Base のコンボが消えるので、コンボは 1 枚目に載る。
-pages=("Base num Symbols Navi" "Mouse Adjust appswin")
+pages=("Base num Symbols Navi" "Onishi Mouse Adjust appswin")
 svgs=()
 for i in "${!pages[@]}"; do
   read -ra sel <<<"${pages[$i]}"
