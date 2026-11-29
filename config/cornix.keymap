@@ -361,9 +361,9 @@
             //               |     |      |      |      |        |  |       |      |       |       |      |
 
             bindings = <
-&kp ESCAPE  &none     &none   &none     &none       &none                      &none      &kp CARET      &kp GRAVE       &shift_bracket      &kp KP_MULTIPLY  &kp KP_DIVIDE
+&kp ESCAPE  &none     &none   &none     &kp TILDE   &none                      &none      &kp CARET      &kp GRAVE       &shift_bracket      &kp KP_MULTIPLY  &kp KP_DIVIDE
 &trans      &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PRCNT                  &kp EQUAL  &kp AMPERSAND  &kp APOSTROPHE  &shift_Parenthesis  &kp KP_PLUS      &kp KP_MINUS
-&trans      &none     &none   &none     &none       &none      &trans  &trans  &none      &kp PIPE       &kp GRAVE       &shift_brace        &kp BACKSLASH    &none
+&trans      &none     &none   &none     &none       &none      &trans  &trans  &none      &kp PIPE       &kp DQT         &shift_brace        &kp BACKSLASH    &none
 &trans      &trans    &trans  &trans    &trans      &trans                     &trans     &trans         &trans          &shift_than         &none            &none
             >;
 
