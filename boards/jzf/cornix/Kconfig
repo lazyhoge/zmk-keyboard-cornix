@@ -8,8 +8,3 @@ config BOARD_CORNIX_CHARGER
     bool "Enable battery charger"
     default y
     depends on ( BOARD_CORNIX_LEFT || BOARD_CORNIX_RIGHT || BOARD_CORNIX_PH_LEFT )
-
-config CORNIX_EISU_ON_ENDPOINT_CHANGE
-    bool "Send LANG2 (eisu) when the output endpoint changes"
-    default y
-    depends on BOARD_CORNIX_LEFT && ZMK_BLE && ZMK_USB
