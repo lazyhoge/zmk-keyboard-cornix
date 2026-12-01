@@ -58,11 +58,11 @@ parse_config:
     '&msc SCRL_UP': Wheel↑
     '&msc SCRL_DOWN': Wheel↓
     '&bt_clr_hold BT_CLR_CMD 0': {t: BT CLR, h: 1s 長押}
-    '&bt BT_SEL 0': {t: BT 0, h: 選ぶだけ}
-    '&bt BT_SEL 1': {t: BT 1, h: 選ぶだけ}
-    '&bt BT_SEL 2': {t: BT 2, h: 選ぶだけ}
-    '&bt BT_SEL 3': {t: BT 3, h: 選ぶだけ}
-    '&bt BT_SEL 4': {t: BT 4, h: 選ぶだけ}
+    '&bt_sel 0': {t: BT 0, h: 選ぶだけ}
+    '&bt_sel 1': {t: BT 1, h: 選ぶだけ}
+    '&bt_sel 2': {t: BT 2, h: 選ぶだけ}
+    '&bt_sel 3': {t: BT 3, h: 選ぶだけ}
+    '&bt_sel 4': {t: BT 4, h: 選ぶだけ}
     '&bt BT_DISC 0': {t: 切断 0}
     '&bt BT_DISC 1': {t: 切断 1}
     '&bt BT_DISC 2': {t: 切断 2}
@@ -73,7 +73,7 @@ parse_config:
     '&bt_ble 2': {t: BLE 2, h: 会社PC}
     '&bt_ble 3': {t: BLE 3}
     '&bt_ble 4': {t: BLE 4}
-    '&out OUT_USB': USB
+    '&out_usb': USB
     '&ext_power EP_TOG': {t: ExtPwr, h: toggle}
     '&to 0': {t: Base, h: に戻る}
     '&to 1': {t: 大西, h: に切替}

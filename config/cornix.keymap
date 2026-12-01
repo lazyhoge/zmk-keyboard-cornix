@@ -363,12 +363,27 @@
     };
 
     macros {
+        // The switching keys end with LANG2 (eisu) so that typing starts in alphanumeric mode.
         // Send to Bluetooth and select profile N in one press, even while USB is plugged in.
 
         bt_ble: bt_ble {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
-            bindings = <&out OUT_BLE &macro_param_1to2 &bt BT_SEL_CMD MACRO_PLACEHOLDER>;
+            bindings = <&out OUT_BLE &macro_param_1to2 &bt BT_SEL_CMD MACRO_PLACEHOLDER &kp LANGUAGE_2>;
+        };
+
+        // Select profile N without changing the output.
+
+        bt_sel: bt_sel {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&macro_param_1to2 &bt BT_SEL_CMD MACRO_PLACEHOLDER &kp LANGUAGE_2>;
+        };
+
+        out_usb: out_usb {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&out OUT_USB &kp LANGUAGE_2>;
         };
 
         printscreen_win: printscreen {
@@ -470,11 +485,12 @@
             // | CLR(1s) | BT0  | BT1  | BT2  | BT3  | BT4  |   | TO 0  | TO 1  |       |       | EXTPWR |      |
             // |         | DIS0 | DIS1 | DIS2 | DIS3 | DIS4 |   | BLE0  | BLE1  | BLE2  | BLE3  | BLE4   | USB  |
             // BLEn = output to Bluetooth and select profile n. USB = output to USB. The left BTn only selects the profile.
+            // Each switching key also sends LANG2 (eisu) to the new host.
             // TO 0 = QWERTY, TO 1 = Onishi (back to QWERTY at power-on).
 
             bindings = <
-&bt_clr_hold BT_CLR_CMD 0  &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4                   &to 0      &to 1      &none      &none      &ext_power EP_TOG  &none
-&none                      &bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4                  &bt_ble 0  &bt_ble 1  &bt_ble 2  &bt_ble 3  &bt_ble 4          &out OUT_USB
+&bt_clr_hold BT_CLR_CMD 0  &bt_sel 0     &bt_sel 1     &bt_sel 2     &bt_sel 3     &bt_sel 4                      &to 0      &to 1      &none      &none      &ext_power EP_TOG  &none
+&none                      &bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4                  &bt_ble 0  &bt_ble 1  &bt_ble 2  &bt_ble 3  &bt_ble 4          &out_usb
 &none                      &none          &none          &none          &none          &none          &trans  &trans  &none      &none      &none      &none      &none              &none
 &none                      &none          &none          &none          &none          &none                          &none      &none      &none      &none      &none              &none
             >;
