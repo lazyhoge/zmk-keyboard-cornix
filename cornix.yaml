@@ -1,0 +1,519 @@
+layout: {zmk_keyboard: cornix}
+layers:
+  Base:
+  - Tab
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - ''
+  - Ctrl
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ;
+  - '-'
+  - Shift
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - Play
+  - ''
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - Shift
+  - Adjust
+  - Win
+  - Alt
+  - {t: Esc, h: num}
+  - Symbols
+  - Space
+  - Enter
+  - {t: BkSp, s: Del}
+  - Navi
+  - AltGr
+  - Win
+  - appswin
+  Onishi:
+  - {t: ▽, type: trans}
+  - Q
+  - L
+  - U
+  - ','
+  - .
+  - F
+  - W
+  - R
+  - Y
+  - P
+  - /
+  - {t: ▽, type: trans}
+  - E
+  - I
+  - A
+  - O
+  - '-'
+  - K
+  - T
+  - N
+  - S
+  - H
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Z
+  - X
+  - C
+  - V
+  - ;
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - G
+  - D
+  - M
+  - J
+  - B
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  num:
+  - Esc
+  - $
+  - (
+  - )
+  - '='
+  - ''
+  - NumLk
+  - '7'
+  - '8'
+  - '9'
+  - '*'
+  - /
+  - {t: ▽, type: trans}
+  - _
+  - ^
+  - '{'
+  - '}'
+  - \
+  - ''
+  - '4'
+  - '5'
+  - '6'
+  - +
+  - '-'
+  - {t: ▽, type: trans}
+  - '&'
+  - '['
+  - ']'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - '1'
+  - '2'
+  - '3'
+  - Enter
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '0'
+  - .
+  - ''
+  - ''
+  Symbols:
+  - Esc
+  - ''
+  - ''
+  - ''
+  - '~'
+  - ''
+  - ''
+  - ^
+  - '`'
+  - {t: '[', s: ']'}
+  - '*'
+  - /
+  - {t: ▽, type: trans}
+  - '!'
+  - '@'
+  - '#'
+  - $
+  - '%'
+  - '='
+  - '&'
+  - ''''
+  - {t: (, s: )}
+  - +
+  - '-'
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - '|'
+  - '"'
+  - {t: '{', s: '}'}
+  - \
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: <, s: '>'}
+  - ''
+  - ''
+  Navi:
+  - Esc
+  - F11
+  - F12
+  - F13
+  - F14
+  - F15
+  - ''
+  - ''
+  - ↑
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - ''
+  - ←
+  - ↓
+  - →
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - {t: ▽, type: trans}
+  - Mouse
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  Mouse:
+  - ''
+  - ''
+  - L Click
+  - Mouse↑
+  - M Click
+  - Wheel↑
+  - ''
+  - ''
+  - PgUp
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Mouse←
+  - Mouse↓
+  - Mouse→
+  - Wheel↓
+  - ''
+  - Home
+  - PgDn
+  - End
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Scroll↑
+  - Caps
+  - ''
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  Adjust:
+  - {t: BT CLR, h: 1s 長押}
+  - {t: BT 0, h: 選ぶだけ}
+  - {t: BT 1, h: 選ぶだけ}
+  - {t: BT 2, h: 選ぶだけ}
+  - {t: BT 3, h: 選ぶだけ}
+  - {t: BT 4, h: 選ぶだけ}
+  - {t: Base, h: に戻る}
+  - {t: 大西, h: に切替}
+  - ''
+  - ''
+  - {t: ExtPwr, h: toggle}
+  - ''
+  - ''
+  - 切断 0
+  - 切断 1
+  - 切断 2
+  - 切断 3
+  - 切断 4
+  - {t: BLE 0, h: 自宅PC}
+  - {t: BLE 1, h: Fold5}
+  - {t: BLE 2, h: 会社PC}
+  - BLE 3
+  - BLE 4
+  - USB
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {type: held}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  appswin:
+  - Power
+  - ''
+  - ''
+  - Files
+  - ''
+  - Editor
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Snip, h: Win+Sft+S}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Lock
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Calc
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {type: held}
+  '8':
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+combos:
+- p: [2, 4]
+  k: ESC
+  l: [Base]
+- p: [14, 16]
+  k: 英数
+  l: [Base]
+- p: [21, 19]
+  k: かな
+  l: [Base]
+- p: [41, 42]
+  k: Adjust
+  l: [Base, Onishi]
+- p: [21, 46]
+  k: Win
+  l: [Base, num, Symbols, Navi, Mouse, Adjust, appswin, '8']
+- p: [41, 14]
+  k: Win
+  l: [Base, num, Symbols, Navi, Mouse, Adjust, appswin, '8']
+- p: [45, 21]
+  k: Ctrl
+  l: [Base, num, Symbols, Navi, Mouse, Adjust, appswin, '8']
+- p: [42, 14]
+  k: Ctrl
+  l: [Base, num, Symbols, Navi, Mouse, Adjust, appswin, '8']
+- p: [44, 21]
+  k: AltGr
+  l: [Base, num, Symbols, Navi, Mouse, Adjust, appswin, '8']
+- p: [14, 43]
+  k: Alt
+  l: [Base, num, Symbols, Navi, Mouse, Adjust, appswin, '8']
+- p: [26, 28]
+  k: 英数
+  l: [Onishi]
+- p: [33, 35]
+  k: かな
+  l: [Onishi]
+- p: [2, 4]
+  k: ESC
+  l: [Onishi]
+- p: [21, 46]
+  k: Win
+  l: [Onishi]
+- p: [41, 14]
+  k: Win
+  l: [Onishi]
+- p: [45, 21]
+  k: Ctrl
+  l: [Onishi]
+- p: [42, 14]
+  k: Ctrl
+  l: [Onishi]
+- p: [44, 21]
+  k: AltGr
+  l: [Onishi]
+- p: [14, 43]
+  k: Alt
+  l: [Onishi]
