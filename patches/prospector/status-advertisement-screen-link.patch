@@ -1,0 +1,144 @@
+--- a/status_advertisement.c
++++ b/status_advertisement.c
+@@ -430,6 +430,24 @@
+     .interval_max = BT_GAP_ADV_FAST_INT_MAX_2,  // 150ms
+ };
+ 
++// Cornix: once a second is enough while nobody types (the screen keeps the last state), and it saves the battery.
++static const struct bt_le_adv_param cornix_slow_adv_params = {
++    .options = 0,
++    .interval_min = BT_GAP_ADV_SLOW_INT_MIN, // 1s
++    .interval_max = BT_GAP_ADV_SLOW_INT_MAX, // 1.2s
++};
++static bool cornix_adv_slow = false; // Our non-connectable ADV runs with the slow params
++
++// Cornix: what ZMK itself advertises. Our payload leaves no room for it, so while the profile waits for a new host
++// the two take turns; otherwise that host could not tell that this is a keyboard.
++static const struct bt_data cornix_hid_ad[] = {
++    BT_DATA_BYTES(BT_DATA_GAP_APPEARANCE, BT_BYTES_LIST_LE16(CONFIG_BT_DEVICE_APPEARANCE)),
++    BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
++    BT_DATA_BYTES(BT_DATA_UUID16_SOME, BT_UUID_16_ENCODE(BT_UUID_HIDS_VAL),
++                  BT_UUID_16_ENCODE(BT_UUID_BAS_VAL)),
++};
++#define CORNIX_PAIRING_TURN_MS 1000
++
+ // Connectable proxy ADV params (when active profile is NOT connected)
+ // Must match ZMK's ZMK_ADV_CONN_NAME so bonded PCs can reconnect.
+ // ZMK's update_advertising() may have failed with -EALREADY because our
+@@ -887,6 +905,12 @@
+     manufacturer_data.channel = 0;  // Default: broadcast to all
+ #endif
+ 
++#if IS_ENABLED(CONFIG_CORNIX_SCREEN_LINK)
++    // Cornix: tell the status screen which host is selected and picked (src/screen_link.c).
++    extern void cornix_screen_link_apply(uint8_t *device_index, uint8_t *connection_count);
++    cornix_screen_link_apply(&manufacturer_data.device_index, &manufacturer_data.connection_count);
++#endif
++
+     const char *role_str =
+ #if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+         "CENTRAL";
+@@ -974,6 +998,24 @@
+     active_connected = zmk_ble_active_profile_is_connected();
+ #endif
+ 
++    extern bool cornix_screen_link_picking(void);
++    (void)get_current_update_interval(); // refreshes is_active
++    const bool cornix_slow = active_connected && !is_active && !cornix_screen_link_picking();
++    const bool cornix_pairing = !active_connected && zmk_ble_active_profile_is_open();
++    const struct bt_data *cornix_ad = prospector_ad;
++    size_t cornix_ad_len = ARRAY_SIZE(prospector_ad);
++    static bool cornix_hid_turn = false;
++    cornix_hid_turn = cornix_pairing && !cornix_hid_turn;
++    if (cornix_hid_turn) {
++        cornix_ad = cornix_hid_ad;
++        cornix_ad_len = ARRAY_SIZE(cornix_hid_ad);
++    }
++    if (prospector_adv_active && !prospector_adv_connectable && active_connected &&
++        cornix_slow != cornix_adv_slow) {
++        bt_le_adv_stop(); // restarted below with the other interval
++        prospector_adv_active = false;
++    }
++
+     if (prospector_adv_active) {
+         // Our ADV is running - check if type needs to change
+         bool need_connectable = !active_connected;
+@@ -988,25 +1030,9 @@
+             // Fall through to start new ADV below
+         } else {
+             // Same type - update AD data.
+-            // Periodically send device name instead of manufacturer data so scanner
+-            // can learn the name even when SCAN_RSP is blocked by radio congestion.
+-            adv_cycle_counter++;
+-            uint32_t name_interval = is_active ? NAME_ADV_INTERVAL_ACTIVE : NAME_ADV_INTERVAL_IDLE;
+-            bool in_burst = (atomic_get(&burst_remaining) > 0);
+-            bool send_name = !in_burst &&
+-                             (adv_cycle_counter % name_interval == 0) &&
+-                             name_ad[1].data_len > 0;
+-
+-            int err;
+-            if (send_name) {
+-                err = bt_le_adv_update_data(name_ad, ARRAY_SIZE(name_ad), NULL, 0);
+-                if (err == 0) {
+-                    LOG_DBG("📡 Name-in-AD sent: \"%s\"", name_adv_buffer);
+-                }
+-            } else {
+-                err = bt_le_adv_update_data(prospector_ad, ARRAY_SIZE(prospector_ad),
+-                                            NULL, 0);
+-            }
++            // Cornix: never the device name instead of the status (Prospector does that on every idle cycle, and
++            // the screen would time out). The screen does not need the name.
++            int err = bt_le_adv_update_data(cornix_ad, cornix_ad_len, NULL, 0);
+             if (err == -EAGAIN) {
+                 // ADV stopped externally (PC connected through proxy, or ZMK took over)
+                 prospector_adv_active = false;
+@@ -1026,7 +1052,7 @@
+ #else
+         // Older Zephyr: name goes in SD → put manufacturer in AD to avoid truncation
+         // (31-byte SD can't hold both 28-byte manufacturer data AND device name)
+-        int err = bt_le_adv_update_data(prospector_ad, ARRAY_SIZE(prospector_ad),
++        int err = bt_le_adv_update_data(cornix_ad, cornix_ad_len,
+                                         NULL, 0);
+ #endif
+ 
+@@ -1049,6 +1075,7 @@
+                                       NULL, 0);
+                 if (err == 0) {
+                     prospector_adv_active = true;
++                    cornix_adv_slow = false;
+                     prospector_adv_connectable = false;
+                     LOG_INF("📡 BURST ADV (split partial, %dms window)",
+                             CONFIG_PROSPECTOR_SPLIT_PARTIAL_BURST_MS);
+@@ -1057,11 +1084,12 @@
+                 }
+             } else if (active_connected) {
+                 // Active profile connected → non-connectable (status display only)
+-                err = bt_le_adv_start(&prospector_adv_params,
++                err = bt_le_adv_start(cornix_slow ? &cornix_slow_adv_params : &prospector_adv_params,
+                                       prospector_ad, ARRAY_SIZE(prospector_ad),
+                                       NULL, 0);
+                 if (err == 0) {
+                     prospector_adv_active = true;
++                    cornix_adv_slow = cornix_slow;
+                     prospector_adv_connectable = false;
+                     LOG_INF("📡 MODE 2: Non-connectable ADV (profile connected)");
+                 } else if (err != -EALREADY) {
+@@ -1072,7 +1100,7 @@
+                 // (ZMK's update_advertising() likely failed with -EALREADY)
+                 // Manufacturer data in AD, Zephyr auto-appends name to SD
+                 err = bt_le_adv_start(&proxy_connectable_params,
+-                                      prospector_ad, ARRAY_SIZE(prospector_ad),
++                                      cornix_ad, cornix_ad_len,
+                                       NULL, 0);
+                 if (err == 0) {
+                     prospector_adv_active = true;
+@@ -1098,6 +1126,9 @@
+ 
+     // Schedule next update with adaptive interval
+     uint32_t interval_ms = get_current_update_interval();
++    if (cornix_pairing) {
++        interval_ms = MIN(interval_ms, CORNIX_PAIRING_TURN_MS);
++    }
+ 
+     // During the BURST phase of split partial cycle, cap the wake so we
+     // transition to SILENT on time. Without this, the idle 30s schedule

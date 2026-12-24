@@ -1,0 +1,60 @@
+#include "../behavior_keymap.dtsi"
+
+/*
+ * The knobs, as in the product keymap: the base layer has an inc_dec_kp on each, Adjust keeps the left one
+ * and puts the pick on the right one. Keys: left + A, left - B, right + C, right - D.
+ *
+ * Timeline (ms): BLE0 at 40, Adjust held 120 .. 1620 (a mock key event waits its own time before the next one).
+ *   right knob: 300 +  600 +  900 -  1200 -  1500 +  1800 +
+ *   left knob:  450 +  1050 -  1650 +
+ * Expected: in Adjust the right knob moves the candidate BLE1 BLE2 BLE1 BLE0 BLE1 and the release switches to
+ * BLE1; the left knob keeps sending A B; after the release both knobs send keys again (left + A, right + C).
+ */
+
+/ {
+    mock_left: mock_left {
+        compatible = "zmk,sensor-encoder-mock";
+        status = "okay";
+        event-startup-delay = <450>;
+        event-period = <600>;
+    };
+
+    mock_right: mock_right {
+        compatible = "zmk,sensor-encoder-mock";
+        status = "okay";
+        event-startup-delay = <300>;
+        event-period = <300>;
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&mock_left &mock_right>;
+        triggers-per-rotation = <20>;
+    };
+};
+
+&mock_left {
+    events = <18 (-18) 18>;
+};
+
+&mock_right {
+    events = <18 18 (-18) (-18) 18 18>;
+};
+
+&base_layer {
+    sensor-bindings = <&inc_dec_kp A B &inc_dec_kp C D>;
+};
+
+&adjust_layer {
+    sensor-bindings = <&inc_dec_kp A B &host_pick_knob>;
+};
+
+&kscan {
+    events = <
+        ZMK_MOCK_PRESS(0,2,40)
+        ZMK_MOCK_RELEASE(0,2,40)
+        ZMK_MOCK_PRESS(0,0,1500)
+        ZMK_MOCK_RELEASE(0,0,900)
+        ZMK_MOCK_PRESS(2,2,600)
+    >;
+};

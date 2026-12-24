@@ -13,13 +13,24 @@
 #include <zmk/endpoints_types.h>
 #include <zmk/events/endpoint_changed.h>
 
+#include "behavior_test_endpoint.h"
+
+static struct zmk_endpoint_instance last = {.transport = ZMK_TRANSPORT_NONE};
+
+struct zmk_endpoint_instance cornix_test_endpoint_last(void) { return last; }
+
+void cornix_test_endpoint_raise(struct zmk_endpoint_instance ep) {
+    last = ep;
+    raise_zmk_endpoint_changed((struct zmk_endpoint_changed){.endpoint = ep});
+}
+
 static int on_test_endpoint_binding_pressed(struct zmk_behavior_binding *binding,
                                             struct zmk_behavior_binding_event event) {
     struct zmk_endpoint_instance instance = {.transport = binding->param1};
     if (instance.transport == ZMK_TRANSPORT_BLE) {
         instance.ble.profile_index = binding->param2;
     }
-    raise_zmk_endpoint_changed((struct zmk_endpoint_changed){.endpoint = instance});
+    cornix_test_endpoint_raise(instance);
     return ZMK_BEHAVIOR_OPAQUE;
 }
 

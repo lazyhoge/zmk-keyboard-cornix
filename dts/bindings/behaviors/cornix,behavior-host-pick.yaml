@@ -1,0 +1,45 @@
+description: |
+  Picks a host with a knob. Bind it to the two directions of a sensor-rotate behavior on the layer that
+  is held while picking:
+
+    host_pick: host_pick {
+        compatible = "cornix,behavior-host-pick";
+        #binding-cells = <1>;
+        layer = <6>;
+        ble-binding = <&bt_ble>;
+        usb-binding = <&out_usb>;
+    };
+    host_pick_knob: host_pick_knob {
+        compatible = "zmk,behavior-sensor-rotate";
+        #sensor-binding-cells = <0>;
+        bindings = <&host_pick HOST_PICK_NEXT>, <&host_pick HOST_PICK_PREV>;
+    };
+
+  While the layer is held, each step moves the candidate: BLE 0 .. BLE n-1, then USB (only while USB HID is
+  ready), then BLE 0 again. The first step starts from the current host (BLE 0 if it is unknown). When the layer
+  is released, the candidate becomes the host unless it is the current one: the output is switched with
+  ble-binding / usb-binding, the same macros as the keys of the layer. If the host was changed by another key
+  while the layer was held, the candidate is dropped.
+
+  Only one node may exist.
+
+compatible: "cornix,behavior-host-pick"
+
+include: one_param.yaml
+
+properties:
+  layer:
+    type: int
+    required: true
+    description: Layer that is held while picking (its index).
+  ble-profiles:
+    type: int
+    description: |
+      Number of BLE profiles that can be picked, 0 .. n-1. Defaults to the number of entries of ble-hosts of the
+      cornix,host-map node. Keep it below the profile reserved for the mouse.
+  ble-binding:
+    type: phandle
+    description: One-parameter behavior that outputs to BLE and selects the profile (param1). Used on hardware.
+  usb-binding:
+    type: phandle
+    description: Behavior that outputs to USB. Used on hardware.

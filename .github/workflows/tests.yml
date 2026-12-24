@@ -65,10 +65,12 @@ jobs:
           cd tests
           cmake -P zephyr/share/zephyr-package/cmake/zephyr_export.cmake
           cmake -P zephyr/share/zephyrunittest-package/cmake/zephyr_export.cmake
-          ZEPHYR_TOOLCHAIN_VARIANT=host \
-          ZMK_EXTRA_MODULES="$GITHUB_WORKSPACE" \
-          ZMK_SRC_DIR="$GITHUB_WORKSPACE/tests/zmk/app" \
-          zmk/app/run-test.sh "$GITHUB_WORKSPACE/tests/hostkeys"
+          export ZEPHYR_TOOLCHAIN_VARIANT=host
+          export ZMK_EXTRA_MODULES="$GITHUB_WORKSPACE"
+          export ZMK_SRC_DIR="$GITHUB_WORKSPACE/tests/zmk/app"
+          for suite in hostkeys hostpick; do
+            zmk/app/run-test.sh "$GITHUB_WORKSPACE/tests/$suite"
+          done
 
       - name: Draw the status screen on the host (text must not overflow, parts must not overlap)
         run: LVGL_DIR="$GITHUB_WORKSPACE/tests/modules/lib/gui/lvgl" tests/screen/run.sh "$RUNNER_TEMP/screen-pictures"
