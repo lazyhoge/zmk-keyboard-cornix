@@ -54,6 +54,15 @@ void cornix_screen_link_apply(uint8_t *device_index, uint8_t *connection_count) 
     cornix_link_encode(&link, device_index, connection_count);
 }
 
+/* While picking, the advertisement stays fast even if no key is pressed (called from the same patch). */
+bool cornix_screen_link_picking(void) {
+#if IS_ENABLED(CONFIG_CORNIX_BEHAVIOR_HOST_PICK)
+    return cornix_pick_candidate() != CORNIX_LINK_EP_NONE;
+#else
+    return false;
+#endif
+}
+
 static int screen_link_listener(const zmk_event_t *eh) {
     zmk_status_advertisement_update();
     return ZMK_EV_EVENT_BUBBLE;
