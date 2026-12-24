@@ -231,6 +231,39 @@
             flavor = "tap-preferred";
             tapping-term-ms = <1000>;
         };
+
+        // Mouse relay (zmk-ble-mouse-host, left half only, node in boards/jzf/cornix/cornix_left.dts).
+        // The behavior nodes sit here so that the shared keymap resolves in every build; without the
+        // mouse_host node nothing is built from them. Both forget the bonded mouse, so like bt_clr_hold
+        // they need a 1 s hold; a tap does nothing. Use as &mouse_pair_hold 0 0 (the params are unused).
+
+        mouse_pair: mouse_pair {
+            compatible = "zmk,behavior-mouse-host-pair";
+            #binding-cells = <0>;
+        };
+
+        mouse_unpair: mouse_unpair {
+            compatible = "zmk,behavior-mouse-host-unpair";
+            #binding-cells = <0>;
+        };
+
+        mouse_pair_hold: mouse_pair_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mouse_pair>, <&none>;
+
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+        };
+
+        mouse_unpair_hold: mouse_unpair_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mouse_unpair>, <&none>;
+
+            flavor = "tap-preferred";
+            tapping-term-ms = <1000>;
+        };
     };
 
     conditional_layers { compatible = "zmk,conditional-layers"; };
@@ -482,18 +515,20 @@
             // Profiles: 0 = this PC (hm-wks-01), 1 = Galaxy Z Fold5, 2 = work laptop, 3 = work dev machine, 4 = hm-laptop-01.
             // | CLR(1s) | BT0  | BT1  | BT2  | BT3  | BT4  |   | TO 0  | TO 1  |       |       | EXTPWR |      |
             // |         | DIS0 | DIS1 | DIS2 | DIS3 | DIS4 |   | BLE0  | BLE1  | BLE2  | BLE3  | BLE4   | USB  |
-            // |         |      |      |      |      |      |   | WIN   | MAC   | LIN   | US/JIS | AUTO |      |
+            // |         | MPAIR| MDEL |      |      |      |   | WIN   | MAC   | LIN   | US/JIS | AUTO |      |
             // BLEn = output to Bluetooth and select profile n. USB = output to USB. The left BTn only selects the profile.
             // Each switching key also sends LANG2 (eisu) to the new host.
             // TO 0 = QWERTY, TO 1 = Onishi (back to QWERTY at power-on).
             // WIN / MAC / LIN = treat the current host as that OS. US/JIS = toggle the symbol layout of the current host.
             // AUTO = drop both overrides and go back to the host map (host_map at the top). The overrides are kept
             // per endpoint in RAM and are lost at power-off.
+            // MPAIR / MDEL (1 s hold, like CLR) = pair a new BLE mouse to the left half / forget the bonded mouse. The left half relays
+            // the mouse to the active host (zmk-ble-mouse-host). ZMK sees one more profile (5) than we use: that slot is the mouse bond, so no key selects it.
 
             bindings = <
 &bt_clr_hold BT_CLR_CMD 0  &bt_sel 0     &bt_sel 1     &bt_sel 2     &bt_sel 3     &bt_sel 4                      &to 0      &to 1      &none      &none      &ext_power EP_TOG  &none
 &none                      &bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4                  &bt_ble 0  &bt_ble 1  &bt_ble 2  &bt_ble 3  &bt_ble 4          &out_usb
-&none                      &none          &none          &none          &none          &none          &trans  &trans  &host_sel HOST_OS OS_WIN  &host_sel HOST_OS OS_MAC  &host_sel HOST_OS OS_LIN  &host_sel HOST_LAYOUT_TOG 0  &host_sel HOST_AUTO 0              &none
+&none                      &mouse_pair_hold 0 0  &mouse_unpair_hold 0 0          &none          &none          &none          &trans  &trans  &host_sel HOST_OS OS_WIN  &host_sel HOST_OS OS_MAC  &host_sel HOST_OS OS_LIN  &host_sel HOST_LAYOUT_TOG 0  &host_sel HOST_AUTO 0              &none
 &none                      &none          &none          &none          &none          &none                          &none      &none      &none      &none      &none              &none
             >;
         };

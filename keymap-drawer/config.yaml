@@ -79,6 +79,8 @@ parse_config:
     '&msc SCRL_UP': Wheel↑
     '&msc SCRL_DOWN': Wheel↓
     '&bt_clr_hold BT_CLR_CMD 0': {t: BT CLR, h: 1s 長押}
+    '&mouse_pair_hold 0 0': {t: マウス登録, h: 1s 長押}
+    '&mouse_unpair_hold 0 0': {t: マウス削除, h: 1s 長押}
     '&bt_sel 0': {t: BT 0, h: 選ぶだけ}
     '&bt_sel 1': {t: BT 1, h: 選ぶだけ}
     '&bt_sel 2': {t: BT 2, h: 選ぶだけ}
