@@ -63,19 +63,33 @@ static void table_init(void) { DT_FOREACH_CHILD_STATUS_OKAY(MAP, ADD_HOST) }
 static struct screen_view *view;
 static int empty_polls;
 
+static bool is_cornix(const struct zmk_status_adv_data *d) {
+    struct cornix_link link;
+    return cornix_link_decode(d->device_index, d->connection_count, &link);
+}
+
+/* A Cornix wins over any other Prospector keyboard nearby; without one, show whichever is there. */
 static bool get_keyboard(struct zmk_status_adv_data *d) {
+    struct zmk_status_adv_data other;
+    bool found = false;
+
     if (scanner_get_active_keyboard_count() <= 0) {
         return false;
     }
-    if (scanner_get_keyboard_data(scanner_get_selected_keyboard(), d, NULL, NULL, 0)) {
-        return true;
-    }
     for (int i = 0; i < ZMK_STATUS_SCANNER_MAX_KEYBOARDS; i++) {
-        if (scanner_get_keyboard_data(i, d, NULL, NULL, 0)) {
+        if (!scanner_get_keyboard_data(i, &other, NULL, NULL, 0)) {
+            continue;
+        }
+        if (is_cornix(&other)) {
+            *d = other;
             return true;
         }
+        if (!found) {
+            *d = other;
+            found = true;
+        }
     }
-    return false;
+    return found;
 }
 
 static bool read_state(struct screen_state *out) {

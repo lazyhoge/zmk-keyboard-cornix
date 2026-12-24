@@ -11,7 +11,8 @@
  * ones for this panel could not be tried yet:
  *  - inversion: Zephyr 4.1 turns INVON on by default, which IPS ST7789V panels usually need. If the colours come
  *    out inverted, add `inversion-off;`.
- *  - mdac 0x00: upright, RGB order. 0x60 / 0xA0 / 0xC0 rotate; 0x08 swaps red and blue.
+ *  - mdac 0xC0: upside down for the controller, because the drawing has the connector at the top and the case holds it
+ *    at the bottom. If the picture comes out upside down, use 0x00. 0x60 / 0xA0 are sideways; 0x08 swaps red and blue.
  */
 
 &cornix_mipi_dbi {
@@ -24,7 +25,7 @@
         height = <320>;
         x-offset = <0>;
         y-offset = <0>;
-        mdac = <0x00>;
+        mdac = <0xC0>;
         colmod = <0x05>; /* RGB565 */
         vcom = <0x19>; /* (ref) */
         gctrl = <0x35>; /* (ref) */
