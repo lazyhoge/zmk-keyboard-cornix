@@ -39,11 +39,39 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/zmk/oskey.h>
+#include <dt-bindings/cornix/host.h>
 
 / {
+    // Which OS and symbol layout (US/JIS) each endpoint is expected to be. Read by the host
+    // behaviors; nothing in the keymap uses the result yet. Profiles not listed use default-host.
+    // OS_*: OS_WIN, OS_MAC, OS_LIN (oskey). HOST_US / HOST_JIS: layout the host is set to.
+
+    host_map: host_map {
+        compatible = "cornix,host-map";
+        default-host = <OS_LIN HOST_US>;
+        usb-host = <OS_LIN HOST_US>;
+        ble-hosts =
+            <OS_LIN HOST_US>,  // 0: hm-wks-01
+            <OS_LIN HOST_US>,  // 1: Galaxy Z Fold5 (Android: Ctrl-based, so Linux)
+            <OS_WIN HOST_US>,  // 2: work laptop (physically JIS, Windows is set to US)
+            <OS_LIN HOST_US>,  // 3: work dev machine, OS to be confirmed
+            <OS_MAC HOST_US>;  // 4: hm-laptop-01
+    };
+
     // Activate ADJUST layer by pressing raise and lower
 
     behaviors {
+        // Manual override of the host map for the current endpoint (RAM only, lost at power-off).
+        //   &host_sel HOST_OS OS_xxx     set the OS
+        //   &host_sel HOST_LAYOUT_TOG 0  toggle US/JIS
+        //   &host_sel HOST_AUTO 0        drop both overrides, back to the host map
+
+        host_sel: host_select {
+            compatible = "cornix,behavior-host-select";
+            #binding-cells = <2>;
+        };
+
         hm_l: homerow_mods_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -481,17 +509,21 @@
             display-name = "Adjust";
 
             // Hold mo 6 (bottom-left corner) or press num + Symbols with the left thumb.
-            // Profiles: 0 = this PC (hm-wks-01), 1 = Galaxy Z Fold5, 2 = work laptop.
+            // Profiles: 0 = this PC (hm-wks-01), 1 = Galaxy Z Fold5, 2 = work laptop, 3 = work dev machine, 4 = hm-laptop-01.
             // | CLR(1s) | BT0  | BT1  | BT2  | BT3  | BT4  |   | TO 0  | TO 1  |       |       | EXTPWR |      |
             // |         | DIS0 | DIS1 | DIS2 | DIS3 | DIS4 |   | BLE0  | BLE1  | BLE2  | BLE3  | BLE4   | USB  |
+            // |         |      |      |      |      |      |   | WIN   | MAC   | LIN   | US/JIS | AUTO |      |
             // BLEn = output to Bluetooth and select profile n. USB = output to USB. The left BTn only selects the profile.
             // Each switching key also sends LANG2 (eisu) to the new host.
             // TO 0 = QWERTY, TO 1 = Onishi (back to QWERTY at power-on).
+            // WIN / MAC / LIN = treat the current host as that OS. US/JIS = toggle the symbol layout of the current host.
+            // AUTO = drop both overrides and go back to the host map (host_map at the top). The overrides are kept
+            // per endpoint in RAM and are lost at power-off.
 
             bindings = <
 &bt_clr_hold BT_CLR_CMD 0  &bt_sel 0     &bt_sel 1     &bt_sel 2     &bt_sel 3     &bt_sel 4                      &to 0      &to 1      &none      &none      &ext_power EP_TOG  &none
 &none                      &bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4                  &bt_ble 0  &bt_ble 1  &bt_ble 2  &bt_ble 3  &bt_ble 4          &out_usb
-&none                      &none          &none          &none          &none          &none          &trans  &trans  &none      &none      &none      &none      &none              &none
+&none                      &none          &none          &none          &none          &none          &trans  &trans  &host_sel HOST_OS OS_WIN  &host_sel HOST_OS OS_MAC  &host_sel HOST_OS OS_LIN  &host_sel HOST_LAYOUT_TOG 0  &host_sel HOST_AUTO 0              &none
 &none                      &none          &none          &none          &none          &none                          &none      &none      &none      &none      &none              &none
             >;
         };

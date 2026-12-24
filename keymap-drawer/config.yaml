@@ -71,9 +71,14 @@ parse_config:
     '&bt_ble 0': {t: BLE 0, h: 自宅PC}
     '&bt_ble 1': {t: BLE 1, h: Fold5}
     '&bt_ble 2': {t: BLE 2, h: 会社PC}
-    '&bt_ble 3': {t: BLE 3}
-    '&bt_ble 4': {t: BLE 4}
+    '&bt_ble 3': {t: BLE 3, h: 会社開発機}
+    '&bt_ble 4': {t: BLE 4, h: Mac}
     '&out_usb': USB
+    '&host_sel HOST_OS OS_WIN': {t: Win, h: 扱い}
+    '&host_sel HOST_OS OS_MAC': {t: Mac, h: 扱い}
+    '&host_sel HOST_OS OS_LIN': {t: Linux, h: 扱い}
+    '&host_sel HOST_LAYOUT_TOG 0': {t: US/JIS, h: 切替}
+    '&host_sel HOST_AUTO 0': {t: Auto, h: 表に戻す}
     '&ext_power EP_TOG': {t: ExtPwr, h: toggle}
     '&to 0': {t: Base, h: に戻る}
     '&to 1': {t: 大西, h: に切替}
