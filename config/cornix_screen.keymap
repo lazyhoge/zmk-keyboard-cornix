@@ -1,0 +1,6 @@
+/*
+ * The status screen has no keys. ZMK looks for a keymap named after the shield's prefix ("cornix") in this directory
+ * before it looks in the shield, and would pick cornix.keymap; this file is found first and points at the shield's.
+ */
+
+#include "../boards/shields/cornix_screen/cornix_screen.keymap"

@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) 2026 The Cornix keymap authors
+ * SPDX-License-Identifier: MIT
+ *
+ * The screen has no keys; ZMK still wants a keymap.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <&none>;
+        };
+    };
+};

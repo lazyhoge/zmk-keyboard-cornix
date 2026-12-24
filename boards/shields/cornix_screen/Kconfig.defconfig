@@ -1,0 +1,29 @@
+# Copyright (c) 2026 The Cornix keymap authors
+# SPDX-License-Identifier: MIT
+
+if SHIELD_CORNIX_SCREEN
+
+config ZMK_KEYBOARD_NAME
+    default "Cornix Screen"
+
+config ZMK_DISPLAY
+    default y
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config MIPI_DBI
+    default y
+
+config SPI
+    default y
+
+config CORNIX_SCREEN_BACKLIGHT_PERCENT
+    int "Backlight brightness in percent"
+    range 1 100
+    default 65
+    help
+      Brightness of the backlight from boot on. The polarity of the backlight pin is the panel shield's business.
+
+endif

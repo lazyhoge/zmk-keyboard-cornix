@@ -1,0 +1,57 @@
+/*
+ * Copyright (c) 2026 The Cornix keymap authors
+ * SPDX-License-Identifier: MIT
+ *
+ * Wiring of the status screen: which signal of the panel goes to which pin. This is the one place to edit when a wire
+ * moves. Pins are named with &xiao_d (the header of the XIAO footprint); anything that needs the SoC's own pin
+ * numbers (pinctrl) is in boards/<board>.overlay, with the same D numbers in its comments.
+ *
+ *   panel      pin   panel      pin
+ *   SCL        D8    DC         D7
+ *   SDA        D10   CS         D9
+ *   RST        D3    BL         D6
+ *   (D2: a dummy key input, ZMK does not start without a kscan)
+ *
+ * The panel itself (resolution, controller, its init values, backlight polarity) is a shield of its own,
+ * cornix_panel_*, and hangs off cornix_mipi_dbi below. Build with both:  -DSHIELD="cornix_screen cornix_panel_..."
+ *
+ * Labels the board overlay has to provide: cornix_spi (a SPI controller, with CS on D9 as its cs-gpios), cornix_pwm (a PWM
+ * with a channel 0). A board overlay comes after this file, so it cannot be extended from here.
+ * The table of names it shows is config/cornix_screen.overlay.
+ */
+
+/ {
+    chosen {
+        zmk,kscan = &cornix_kscan;
+    };
+
+    cornix_kscan: kscan {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+        input-gpios = <&xiao_d 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+    };
+
+    cornix_mipi_dbi: mipi_dbi {
+        compatible = "zephyr,mipi-dbi-spi";
+        spi-dev = <&cornix_spi>;
+        dc-gpios = <&xiao_d 7 GPIO_ACTIVE_HIGH>;
+        reset-gpios = <&xiao_d 3 GPIO_ACTIVE_LOW>;
+        write-only;
+        #address-cells = <1>;
+        #size-cells = <0>;
+    };
+
+    cornix_backlight_leds: cornix_backlight_leds {
+        compatible = "pwm-leds";
+
+        /* The panel shield sets the polarity (its backlight driver decides it). */
+        cornix_backlight: backlight {
+            pwms = <&cornix_pwm 0 PWM_USEC(1000) PWM_POLARITY_NORMAL>;
+        };
+    };
+};
+
+/* The XIAO header's own SPI uses D8-D10; here they are driven by cornix_spi, with D9 as a plain chip select. */
+&xiao_spi {
+    status = "disabled";
+};

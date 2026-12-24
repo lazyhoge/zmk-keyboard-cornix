@@ -1,0 +1,24 @@
+# Copyright (c) 2026 The Cornix keymap authors
+# SPDX-License-Identifier: MIT
+
+# Everything here is a property of this panel; the screen (cornix_screen) and the picture do not look at it.
+
+if SHIELD_CORNIX_PANEL_ST7789V_240X320
+
+# The controller takes RGB565 and LVGL draws RGB565 with its two bytes swapped (the SPI sends the high byte first).
+choice ST7789V_PIXEL_FORMAT
+    default ST7789V_RGB565
+endchoice
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_16
+endchoice
+
+config LV_COLOR_16_SWAP
+    default y
+
+# LVGL's draw buffer as a percentage of the display: 20% of 240x320 RGB565 is about 30 KB of the 256 KB of RAM.
+config LV_Z_VDB_SIZE
+    default 20
+
+endif

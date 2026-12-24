@@ -1,0 +1,55 @@
+/*
+ * Copyright (c) 2026 The Cornix keymap authors
+ * SPDX-License-Identifier: MIT
+ *
+ * Estardyn GMT024-08-SPI8P: 2.4 inch IPS, ST7789V, 240x320, 4-wire SPI, used upright (the connector at the bottom).
+ * Nothing but this panel is described here. Another panel = another shield of this kind with the same four parts
+ * (the display node, the backlight polarity, Kconfig.defconfig, Kconfig.shield); the picture adapts to
+ * whatever resolution this node says.
+ *
+ * Values marked (ref) are the ones Prospector's ST7789V node uses (known to work on its 1.69 inch panel); the
+ * ones for this panel could not be tried yet:
+ *  - inversion: Zephyr 4.1 turns INVON on by default, which IPS ST7789V panels usually need. If the colours come
+ *    out inverted, add `inversion-off;`.
+ *  - mdac 0x00: upright, RGB order. 0x60 / 0xA0 / 0xC0 rotate; 0x08 swaps red and blue.
+ */
+
+&cornix_mipi_dbi {
+    cornix_panel: display@0 {
+        compatible = "sitronix,st7789v";
+        reg = <0>;
+        mipi-max-frequency = <20000000>; /* (ref) */
+        mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+        width = <240>;
+        height = <320>;
+        x-offset = <0>;
+        y-offset = <0>;
+        mdac = <0x00>;
+        colmod = <0x05>; /* RGB565 */
+        vcom = <0x19>; /* (ref) */
+        gctrl = <0x35>; /* (ref) */
+        vrhs = <0x12>; /* (ref) */
+        vdvs = <0x20>; /* (ref) */
+        gamma = <0x01>; /* (ref) */
+        lcm = <0x2c>; /* (ref) */
+        porch-param = [0c 0c 00 33 33]; /* (ref) */
+        cmd2en-param = [5a 69 02 01]; /* (ref) */
+        pwctrl1-param = [a4 a1]; /* (ref) */
+        pvgam-param = [D0 04 0D 11 13 2B 3F 54 4C 18 0D 0B 1F 23]; /* (ref) */
+        nvgam-param = [D0 04 0C 11 13 2C 3F 44 51 2F 1F 1F 20 23]; /* (ref) */
+        ram-param = [00 F0]; /* (ref) */
+        rgb-param = [CD 08 14]; /* (ref) */
+    };
+};
+
+/ {
+    chosen {
+        zephyr,display = &cornix_panel;
+        zmk,display = &cornix_panel;
+    };
+};
+
+/* The backlight of this panel is on when its pin is high. */
+&cornix_backlight {
+    pwms = <&cornix_pwm 0 PWM_USEC(1000) PWM_POLARITY_NORMAL>;
+};
