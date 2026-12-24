@@ -12,6 +12,7 @@
 #include <zmk/event_manager.h>
 #include <zmk/events/endpoint_changed.h>
 
+#include <cornix/events/link_changed.h>
 #include <cornix/host.h>
 #include <dt-bindings/cornix/host.h>
 #include <oskey/os_state.h>
@@ -95,14 +96,9 @@ static struct host_entry lookup(struct zmk_endpoint_instance ep) {
     }
 }
 
-/* Push the state of the current endpoint to oskey and to cornix_host_get_layout(). */
-static void apply(void) {
-    if (endpoint.transport == ZMK_TRANSPORT_NONE) {
-        return; /* keep the last host while disconnected */
-    }
-
-    struct host_entry entry = lookup(endpoint);
-    int slot = slot_of(endpoint);
+static struct host_entry resolve(struct zmk_endpoint_instance ep) {
+    struct host_entry entry = lookup(ep);
+    int slot = slot_of(ep);
     if (slot >= 0) {
         if (overrides[slot].os_set) {
             entry.os = overrides[slot].os;
@@ -111,6 +107,25 @@ static void apply(void) {
             entry.layout = overrides[slot].layout;
         }
     }
+    return entry;
+}
+
+void cornix_host_lookup(struct zmk_endpoint_instance ep, uint8_t *os, uint8_t *layout) {
+    struct host_entry entry = resolve(ep);
+    *os = entry.os;
+    *layout = entry.layout;
+}
+
+/* Push the state of the current endpoint to oskey and to cornix_host_get_layout(). */
+static void apply(void) {
+    /* The status screen shows OS and layout of the host being aimed at, connected or not. */
+    raise_cornix_link_changed((struct cornix_link_changed){0});
+
+    if (endpoint.transport == ZMK_TRANSPORT_NONE) {
+        return; /* keep the last host while disconnected */
+    }
+
+    struct host_entry entry = resolve(endpoint);
 
     LOG_DBG("host: os %d layout %d", entry.os, entry.layout);
     zmk_oskey_set_os(entry.os);
