@@ -12,11 +12,16 @@ manifest:
       url-base: https://github.com/janpfischer
     - name: cormoran
       url-base: https://github.com/cormoran
+    - name: mentaldesk
+      url-base: https://github.com/mentaldesk
   projects:
+    # Pinned instead of following main: oskey is built against ZMK internal APIs,
+    # so with both on main an update of either one can break every build. Bump this
+    # SHA and the oskey SHA together, and run the native_sim tests (tests/) first.
     - name: zmk
       remote: zmkfirmware
-      revision: main
-      clone-depth: 1
+      revision: 08a86e6690e06399334f8f52eca558ff12a09fbd
+      # No clone-depth: west cannot fetch a pinned SHA that is not a branch tip with --depth 1.
       import:
         file: app/west.yml
     - name: zmk-helpers
@@ -48,6 +53,10 @@ manifest:
       remote: cormoran
       revision: main
       clone-depth: 1
+    # OS-aware keys (os-key / os-selector). Pinned to a full SHA, see the zmk entry above.
+    - name: oskey
+      remote: mentaldesk
+      revision: 78658510090f60a63cbaf551145c66ad722d2980
     #- name: zmk-dongle-screen
     #  remote: janpfischer
     #  revision: main
