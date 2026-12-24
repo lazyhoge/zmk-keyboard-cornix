@@ -3,8 +3,14 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "boards/*"
-      - "config/*"
+      - "boards/**"
+      - "config/**"
+      - "src/**"
+      - "dts/**"
+      - "include/**"
+      - "zephyr/**"
+      - "CMakeLists.txt"
+      - "Kconfig"
     tags-ignore:
       - "*"
 
