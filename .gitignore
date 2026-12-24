@@ -16,3 +16,5 @@ firmware
 /tests/modules/
 /tests/bootloader/
 /tests/tools/
+tests/screen/build/
+tests/screen/out/
