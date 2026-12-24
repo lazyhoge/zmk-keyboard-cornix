@@ -1,0 +1,79 @@
+--- a/smp.c
++++ b/smp.c
+@@ -41,6 +41,10 @@
+ 
+ #define LOG_LEVEL CONFIG_BT_SMP_LOG_LEVEL
+ #include <zephyr/logging/log.h>
++
++/* cornix: build the legacy pairing code in this file only. The option itself stays on, so struct bt_keys
++ * (keys.h) and the stored bonds keep their layout. Legacy is accepted in the central role only. */
++#undef CONFIG_BT_SMP_SC_PAIR_ONLY
+ LOG_MODULE_REGISTER(bt_smp);
+ 
+ #define SMP_TIMEOUT K_SECONDS(30)
+@@ -2075,16 +2079,7 @@
+ 
+ 		smp_send(smp, buf, smp_ident_sent, NULL);
+ 
+-		if (atomic_test_bit(smp->flags, SMP_FLAG_BOND)) {
+-			bt_keys_add_type(keys, BT_KEYS_PERIPH_LTK);
+-
+-			memcpy(keys->periph_ltk.val, rand.key,
+-			       sizeof(keys->periph_ltk.val));
+-			memcpy(keys->periph_ltk.rand, rand.rand,
+-			       sizeof(keys->periph_ltk.rand));
+-			memcpy(keys->periph_ltk.ediv, rand.ediv,
+-			       sizeof(keys->periph_ltk.ediv));
+-		}
++		/* cornix: our own LTK is not stored; it is only used if the roles are swapped. */
+ 	}
+ }
+ #endif /* !CONFIG_BT_SMP_SC_PAIR_ONLY */
+@@ -2366,7 +2361,7 @@
+ }
+ 
+ #if defined(CONFIG_BT_PERIPHERAL)
+-static uint8_t legacy_pairing_req(struct bt_smp *smp)
++static __maybe_unused uint8_t legacy_pairing_req(struct bt_smp *smp)
+ {
+ 	const struct bt_conn_auth_cb *smp_auth_cb = latch_auth_cb(smp);
+ 	uint8_t ret;
+@@ -2842,20 +2837,6 @@
+ 	}
+ 
+ #if !defined(CONFIG_BT_SMP_SC_PAIR_ONLY)
+-	if (conn->le.keys && (conn->le.keys->keys & BT_KEYS_PERIPH_LTK) &&
+-	    !memcmp(conn->le.keys->periph_ltk.rand, &rand, 8) &&
+-	    !memcmp(conn->le.keys->periph_ltk.ediv, &ediv, 2)) {
+-		enc_size = conn->le.keys->enc_size;
+-
+-		memcpy(ltk, conn->le.keys->periph_ltk.val, enc_size);
+-		if (enc_size < BT_SMP_MAX_ENC_KEY_SIZE) {
+-			(void)memset(ltk + enc_size, 0,
+-				     BT_SMP_MAX_ENC_KEY_SIZE - enc_size);
+-		}
+-
+-		atomic_set_bit(smp->flags, SMP_FLAG_ENC_PENDING);
+-		return true;
+-	}
+ #endif /* !CONFIG_BT_SMP_SC_PAIR_ONLY */
+ 
+ 	if (atomic_test_bit(smp->flags, SMP_FLAG_SEC_REQ)) {
+@@ -3038,7 +3019,7 @@
+ 	}
+ 
+ 	if (!atomic_test_bit(smp->flags, SMP_FLAG_SC)) {
+-#if defined(CONFIG_BT_SMP_SC_PAIR_ONLY)
++#if 1 /* cornix: hosts must use Secure Connections */
+ 		return BT_SMP_ERR_AUTH_REQUIREMENTS;
+ #else
+ 		if (IS_ENABLED(CONFIG_BT_SMP_APP_PAIRING_ACCEPT)) {
+@@ -3286,6 +3267,8 @@
+ 			}
+ 		}
+ 
++		LOG_WRN("legacy pairing (central role): auth_req 0x%02x io 0x%02x key size %u",
++			rsp->auth_req, rsp->io_capability, rsp->max_key_size);
+ 		return legacy_pairing_rsp(smp);
+ #endif /* CONFIG_BT_SMP_SC_PAIR_ONLY */
+ 	}

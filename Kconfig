@@ -32,3 +32,12 @@ config CORNIX_BEHAVIOR_TEST_ENDPOINT
     bool
     default $(dt_compat_enabled,$(DT_COMPAT_CORNIX_BEHAVIOR_TEST_ENDPOINT))
     depends on CORNIX_HOST_TESTING
+
+# ZMK selects BT_SMP_SC_PAIR_ONLY, so a BLE mouse that only knows LE legacy pairing (ELECOM IST PRO) is refused
+# with AUTH_REQUIREMENT. This builds a patched copy of Zephyr's smp.c that accepts legacy pairing where we are
+# the central (the mouse and the split half). Computers and phones, where we are the peripheral, still need
+# Secure Connections. Remove it when the mouse is replaced by one with Secure Connections.
+config CORNIX_BT_LEGACY_PAIRING_CENTRAL
+    bool "Accept LE legacy pairing in the central role"
+    default y
+    depends on ZMK_BLE_MOUSE_HOST && BT_SMP_SC_PAIR_ONLY
