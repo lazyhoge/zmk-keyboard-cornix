@@ -24,6 +24,8 @@
 #define MAX_ROWS (1 + CORNIX_LINK_EP_BLE_MAX)
 
 /* Sizes as percentages of the short side (S) or the height (H) of the display. */
+/* The margin also keeps text out of the right 2 mm, which an unfolded iPhone Duo in a 2 mm case can cover when the screen
+ * sits in the keyboard case: 6% of 240 px = 14 px = 2.1 mm on the 2.4 inch panel. Do not go below 2 mm. */
 #define PAD_PCT_S 6
 #define BAND_PCT_H 28
 #define TOP_PCT_S 11
