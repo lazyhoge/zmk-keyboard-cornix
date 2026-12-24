@@ -1,2 +1,18 @@
 /dts-v1/;
 #include "cornix_left_common.dtsi"
+
+/*
+ * BLE mouse relay (zmk-ble-mouse-host). Left half only: it is the central.
+ * The right half and cornix_ph_left do not get the node, so CONFIG_ZMK_BLE_MOUSE_HOST stays off there.
+ * The behaviors (mouse_pair, mouse_unpair) are defined in config/cornix.keymap, shared by all builds.
+ */
+/ {
+    mouse_host: mouse_host {
+        compatible = "zmk,ble-mouse-host";
+    };
+
+    mouse_host_listener {
+        compatible = "zmk,input-listener";
+        device = <&mouse_host>;
+    };
+};
