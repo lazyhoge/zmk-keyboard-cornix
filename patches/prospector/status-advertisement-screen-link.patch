@@ -1,0 +1,15 @@
+--- a/status_advertisement.c
++++ b/status_advertisement.c
+@@ -887,6 +887,12 @@
+     manufacturer_data.channel = 0;  // Default: broadcast to all
+ #endif
+ 
++#if IS_ENABLED(CONFIG_CORNIX_SCREEN_LINK)
++    // Cornix: tell the status screen which host is selected and picked (src/screen_link.c).
++    extern void cornix_screen_link_apply(uint8_t *device_index, uint8_t *connection_count);
++    cornix_screen_link_apply(&manufacturer_data.device_index, &manufacturer_data.connection_count);
++#endif
++
+     const char *role_str =
+ #if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+         "CENTRAL";
