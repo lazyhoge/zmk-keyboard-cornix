@@ -75,6 +75,25 @@
             #binding-cells = <2>;
         };
 
+        // Pick the host with the right knob while Adjust (layer 6) is held; the host changes when Adjust is
+        // released (switching keys of the layer: bt_ble / out_usb below, so LANG2 goes to the new host too).
+        // The loop is BLE 0 .. n-1 (n = number of ble-hosts above), USB while its HID is ready, BLE 0 ...
+        // Profile 5 (the mouse bond) is never in it. Back on the starting host and release: nothing happens.
+
+        host_pick: host_pick {
+            compatible = "cornix,behavior-host-pick";
+            #binding-cells = <1>;
+            layer = <6>;
+            ble-binding = <&bt_ble>;
+            usb-binding = <&out_usb>;
+        };
+
+        host_pick_knob: host_pick_knob {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&host_pick HOST_PICK_NEXT>, <&host_pick HOST_PICK_PREV>;
+        };
+
         hm_l: homerow_mods_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -512,6 +531,8 @@
             display-name = "Adjust";
 
             // Hold mo 6 (bottom-left corner) or press num + Symbols with the left thumb.
+            // Knobs: the left one does what it does on the base layer (volume), the right one picks the host (see host_pick):
+            // turn right = next (BLE 0 .. 4, USB, BLE 0), left = previous; release Adjust to switch.
             // Profiles: 0 = this PC (hm-wks-01), 1 = Galaxy Z Fold5, 2 = work laptop, 3 = work dev machine, 4 = hm-laptop-01.
             // | CLR(1s) | BT0  | BT1  | BT2  | BT3  | BT4  |   | TO 0  | TO 1  |       |       | EXTPWR |      |
             // |         | DIS0 | DIS1 | DIS2 | DIS3 | DIS4 |   | BLE0  | BLE1  | BLE2  | BLE3  | BLE4   | USB  |
@@ -531,6 +552,10 @@
 &none                      &mouse_pair_hold 0 0  &mouse_unpair_hold 0 0          &none          &none          &none          &trans  &trans  &host_sel HOST_OS OS_WIN  &host_sel HOST_OS OS_MAC  &host_sel HOST_OS OS_LIN  &host_sel HOST_LAYOUT_TOG 0  &host_sel HOST_AUTO 0              &none
 &none                      &none          &none          &none          &none          &none                          &none      &none      &none      &none      &none              &none
             >;
+
+            // Left knob: same as the base layer (a layer without sensor-bindings falls through to it, but the right knob needs
+            // the second slot). Right knob: pick the host.
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &host_pick_knob>;
         };
 
         appswin {
