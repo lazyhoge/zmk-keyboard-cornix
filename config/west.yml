@@ -14,6 +14,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: mentaldesk
       url-base: https://github.com/mentaldesk
+    - name: tadakado
+      url-base: https://github.com/tadakado
   projects:
     # Pinned instead of following main: oskey is built against ZMK internal APIs,
     # so with both on main an update of either one can break every build. Bump this
@@ -57,6 +59,11 @@ manifest:
     - name: oskey
       remote: mentaldesk
       revision: 78658510090f60a63cbaf551145c66ad722d2980
+    # BLE mouse host (relays an external BLE mouse into the keyboard output). Pinned to a full SHA (MIT).
+    # No clone-depth: west cannot fetch a pinned SHA that is not a branch tip with --depth 1.
+    - name: zmk-ble-mouse-host
+      remote: tadakado
+      revision: 7ee4784193e41f830a9aa4b5583980ded5644e77
     #- name: zmk-dongle-screen
     #  remote: janpfischer
     #  revision: main

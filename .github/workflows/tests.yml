@@ -15,7 +15,8 @@ jobs:
 
       - name: Check that both manifests pin the same ZMK and oskey
         run: |
-          pins() { grep -oE 'revision: [0-9a-f]{40}' "$1" | sort; }
+          # Only zmk and oskey: other modules may be pinned too (zmk-ble-mouse-host), but tests/ does not use them.
+          pins() { grep -A3 -E 'name: (zmk|oskey)$' "$1" | grep -oE 'revision: [0-9a-f]{40}' | sort; }
           [ "$(pins config/west.yml | wc -l)" -eq 2 ]
           [ "$(pins config/west.yml)" = "$(pins tests/manifest/west.yml)" ]
 
