@@ -27,6 +27,19 @@ jobs:
           sed "0,/&hk_semi/s//\&kp SEMICOLON/" config/cornix.keymap > "$RUNNER_TEMP/raw.keymap"
           if scripts/check-host-keys.sh "$RUNNER_TEMP/raw.keymap"; then echo "check-host-keys did not catch a raw key"; exit 1; fi
 
+      - name: Check the status screen table, keymap and fonts agree
+        run: |
+          scripts/check-screen-map.sh
+          # The check itself must fail when they drift: a layer renamed, a BLE host dropped, a new character.
+          t="$RUNNER_TEMP/screen-map"; mkdir -p "$t"
+          expect_fail() { if scripts/check-screen-map.sh "$@"; then echo "check-screen-map did not catch: $*"; exit 1; fi; }
+          sed 's/"Navi"/"Navigation"/' config/cornix_screen.overlay > "$t/layer.overlay"
+          expect_fail --map "$t/layer.overlay"
+          grep -v ble4 config/cornix_screen.overlay > "$t/ble.overlay"
+          expect_fail --map "$t/ble.overlay"
+          sed 's/"Mac"/"陣"/' config/cornix_screen.overlay > "$t/char.overlay"
+          expect_fail --map "$t/char.overlay"
+
       - name: Cache west workspace
         uses: actions/cache@v4
         with:
@@ -56,6 +69,17 @@ jobs:
           ZMK_EXTRA_MODULES="$GITHUB_WORKSPACE" \
           ZMK_SRC_DIR="$GITHUB_WORKSPACE/tests/zmk/app" \
           zmk/app/run-test.sh "$GITHUB_WORKSPACE/tests/hostkeys"
+
+      - name: Draw the status screen on the host (text must not overflow, parts must not overlap)
+        run: LVGL_DIR="$GITHUB_WORKSPACE/tests/modules/lib/gui/lvgl" tests/screen/run.sh "$RUNNER_TEMP/screen-pictures"
+
+      - name: Upload the status screen pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-pictures
+          path: ${{ runner.temp }}/screen-pictures/
+          if-no-files-found: ignore
 
       - name: Upload build logs on failure
         if: failure()

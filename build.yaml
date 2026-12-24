@@ -47,3 +47,15 @@ include:
     shield: settings_reset
     snippet: studio-rpc-usb-uart nrf52840-nosd
     artifact-name: reset_nicenano_nosd
+
+  # Status screen: a separate XIAO nRF52840 + a small display (boards/shields/cornix_screen). The panel is the second
+  # shield; to change it, change that name (README: Status screen).
+  - board: xiao_ble//zmk
+    shield: cornix_screen cornix_panel_st7789v_240x320
+    artifact-name: cornix_screen
+
+  # The same screen on a second panel. Kept in the matrix so that the claim "one shield name changes the panel" keeps
+  # being built. Provisional values, never run on hardware.
+  - board: xiao_ble//zmk
+    shield: cornix_screen cornix_panel_st7796s_320x480
+    artifact-name: cornix_screen_st7796s_320x480
