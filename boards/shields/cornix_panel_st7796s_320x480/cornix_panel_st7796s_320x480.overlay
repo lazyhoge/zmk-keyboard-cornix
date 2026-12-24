@@ -1,0 +1,46 @@
+/*
+ * Copyright (c) 2026 The Cornix keymap authors
+ * SPDX-License-Identifier: MIT
+ *
+ * A second panel, kept to show (and to keep proving in the build) that changing the panel touches only a
+ * shield like this one: 3.5 inch ST7796S, 320x480, upright. Same wiring (cornix_screen), same picture; compare with
+ * ../cornix_panel_st7789v_240x320/. PROVISIONAL: the values come from Zephyr's lcd_par_s035 shield (a different
+ * module of the same controller) and have never run on hardware. Build:
+ *   -DSHIELD="cornix_screen cornix_panel_st7796s_320x480"
+ */
+
+&cornix_mipi_dbi {
+    cornix_panel: display@0 {
+        compatible = "sitronix,st7796s";
+        reg = <0>;
+        mipi-max-frequency = <20000000>;
+        mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+        width = <320>;
+        height = <480>;
+        madctl = <0x48>; /* upright, BGR */
+        color-invert;
+        invert-mode = "1-dot";
+        frmctl1 = [80 10];
+        bpc = [1F 50 00 20];
+        dfc = [8A 07 3B];
+        pwr1 = [80 64];
+        pwr2 = <0x13>;
+        pwr3 = <0xA7>;
+        vcmpctl = <0x09>;
+        doca = [40 8A 00 00 29 19 A5 33];
+        pgc = [F0 06 0B 07 06 05 2E 33 47 3A 17 16 2E 31];
+        ngc = [F0 09 0D 09 08 23 2E 33 46 38 13 13 2C 32];
+    };
+};
+
+/ {
+    chosen {
+        zephyr,display = &cornix_panel;
+        zmk,display = &cornix_panel;
+    };
+};
+
+/* This module's backlight is switched by a transistor the other way round: on when the pin is low. */
+&cornix_backlight {
+    pwms = <&cornix_pwm 0 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+};

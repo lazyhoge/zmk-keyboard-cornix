@@ -1,0 +1,17 @@
+# Copyright (c) 2026 The Cornix keymap authors
+# SPDX-License-Identifier: MIT
+
+if SHIELD_CORNIX_PANEL_ST7796S_320X480
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_16
+endchoice
+
+config LV_COLOR_16_SWAP
+    default y
+
+# 10% of 320x480 RGB565 is about 30 KB of the 256 KB of RAM.
+config LV_Z_VDB_SIZE
+    default 10
+
+endif
