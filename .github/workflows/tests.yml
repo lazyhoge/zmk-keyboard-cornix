@@ -19,6 +19,13 @@ jobs:
           [ "$(pins config/west.yml | wc -l)" -eq 2 ]
           [ "$(pins config/west.yml)" = "$(pins tests/manifest/west.yml)" ]
 
+      - name: Check that host-dependent keys are not written as raw keys
+        run: |
+          scripts/check-host-keys.sh
+          # The check itself must fail when a raw key comes back.
+          sed "0,/&hk_semi/s//\&kp SEMICOLON/" config/cornix.keymap > "$RUNNER_TEMP/raw.keymap"
+          if scripts/check-host-keys.sh "$RUNNER_TEMP/raw.keymap"; then echo "check-host-keys did not catch a raw key"; exit 1; fi
+
       - name: Cache west workspace
         uses: actions/cache@v4
         with:
