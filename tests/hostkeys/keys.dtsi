@@ -1,0 +1,36 @@
+#include "host_map.dtsi"
+
+/* The product definitions (hk_*, shift_*), not copies. */
+#include "../../config/includes/host_keys.dtsi"
+
+/*
+ * Matrix positions (row,col), 8 columns:
+ *   0,0 USB (Linux/US)   0,1 BLE1 (Linux/JIS)   0,2 BLE0 (macOS/US)   0,3 BLE2 (Windows/US)
+ *   0,4 left Shift       0,5 right Shift
+ *   1,x  " & ' ( ) = ^ ~          2,x  * @ ` [ { ] } \          3,0-5  _ | + : ; -
+ *   3,6 shift_bracket   3,7 shift_Parenthesis   4,0 shift_brace
+ *   4,1 ctrl  4,2 left GUI  4,3 right GUI  4,4 left Alt  4,5 right Alt  4,6 print screen
+ *   4,7 Home  5,0 End
+ */
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+&ep 1 0       &ep 2 1       &ep 2 0         &ep 2 2         &kp LEFT_SHIFT  &kp RIGHT_SHIFT   &none            &none
+&hk_dquote    &hk_amps      &hk_apos        &hk_lpar        &hk_rpar        &hk_equal         &hk_caret        &hk_tilde
+&hk_star      &hk_at        &hk_grave       &hk_lbkt        &hk_lbrc        &hk_rbkt          &hk_rbrc         &hk_bslh
+&hk_under     &hk_pipe      &hk_plus        &hk_colon       &hk_semi        &hk_minus         &shift_bracket   &shift_Parenthesis
+&shift_brace  &hk_ctrl      &hk_lgui        &hk_rgui        &hk_lalt        &hk_ralt          &hk_print        &hk_home
+&hk_end       &none         &none           &none           &none           &none             &none            &none
+            >;
+        };
+    };
+};
+
+&kscan {
+    rows = <6>;
+    columns = <8>;
+};

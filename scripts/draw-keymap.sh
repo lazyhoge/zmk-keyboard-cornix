@@ -17,6 +17,12 @@ layers=(Base num Symbols Navi Onishi Mouse Adjust appswin)
 
 keymap -c "$cfg" parse -z "$root/config/cornix.keymap" >"$out/cornix.yaml"
 
+# raw_binding_map に無い behavior は、図に &名前 のまま出る（include が解決できなくても parse は成功する）。
+if grep -nE "&[A-Za-z_]" "$out/cornix.yaml" >&2; then
+  echo "凡例の無い behavior が図に残っている。keymap-drawer/config.yaml の raw_binding_map に足す" >&2
+  exit 1
+fi
+
 # 名前の食い違い（display-name の重複・改名）で載せるはずのレイヤーが消えたら止める。
 for l in "${layers[@]}"; do
   grep -q "^  $l:\$" "$out/cornix.yaml" || { echo "レイヤー $l が見つからない" >&2; exit 1; }

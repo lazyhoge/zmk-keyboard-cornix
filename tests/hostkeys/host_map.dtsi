@@ -1,0 +1,36 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+#include <dt-bindings/zmk/oskey.h>
+#include <dt-bindings/cornix/host.h>
+
+/*
+ * Host map used by every test (nothing here equals the default on both axes):
+ *   default  Windows / JIS
+ *   USB      Linux   / US
+ *   BLE 0    macOS   / US
+ *   BLE 1    Linux   / JIS
+ *   BLE 2    Windows / US
+ *   BLE 3+   not in the table, so default
+ */
+
+/ {
+    host_map: host_map {
+        compatible = "cornix,host-map";
+        default-host = <OS_WIN HOST_JIS>;
+        usb-host = <OS_LIN HOST_US>;
+        ble-hosts = <OS_MAC HOST_US>, <OS_LIN HOST_JIS>, <OS_WIN HOST_US>;
+    };
+
+    behaviors {
+        host_sel: host_select {
+            compatible = "cornix,behavior-host-select";
+            #binding-cells = <2>;
+        };
+
+        ep: test_endpoint {
+            compatible = "cornix,behavior-test-endpoint";
+            #binding-cells = <2>;
+        };
+    };
+};

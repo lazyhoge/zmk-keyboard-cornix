@@ -15,13 +15,12 @@ parse_config:
   trans_legend: {t: '▽', type: trans}
   raw_binding_map:
     '&kp TAB': Tab
-    '&kp LCTRL': Ctrl
+    '&hk_ctrl': Ctrl
     '&kp LEFT_SHIFT': Shift
-    '&kp LGUI': Win
-    '&kp RIGHT_GUI': Win
-    '&kp LEFT_GUI': Win
-    '&kp LEFT_ALT': Alt
-    '&kp RIGHT_ALT': AltGr
+    '&hk_lgui': Win
+    '&hk_rgui': Win
+    '&hk_lalt': Alt
+    '&hk_ralt': AltGr
     '&kp SPACE': Space
     '&kp ENTER': Enter
     '&kp ESCAPE': Esc
@@ -33,6 +32,28 @@ parse_config:
     '&shift_brace': {t: '{', s: '}'}
     '&shift_bracket': {t: '[', s: ']'}
     '&shift_than': {t: '<', s: '>'}
+    '&hk_dquote': '"'
+    '&hk_amps': '&'
+    '&hk_apos': "'"
+    '&hk_lpar': '('
+    '&hk_rpar': ')'
+    '&hk_equal': '='
+    '&hk_caret': '^'
+    '&hk_tilde': '~'
+    '&hk_star': '*'
+    '&hk_at': '@'
+    '&hk_grave': '`'
+    '&hk_lbkt': '['
+    '&hk_lbrc': '{'
+    '&hk_rbkt': ']'
+    '&hk_rbrc': '}'
+    '&hk_bslh': '\'
+    '&hk_under': '_'
+    '&hk_pipe': '|'
+    '&hk_plus': '+'
+    '&hk_colon': ':'
+    '&hk_semi': ';'
+    '&hk_minus': '-'
     '&lt 2 ESCAPE': {t: Esc, h: num}
     '&kp KP_NUMLOCK': NumLk
     '&kp KP_ENTER': Enter
@@ -47,8 +68,8 @@ parse_config:
     '&kp RIGHT_ARROW': →
     '&kp PAGE_UP': PgUp
     '&kp PAGE_DOWN': PgDn
-    '&kp HOME': Home
-    '&kp END': End
+    '&hk_home': Home
+    '&hk_end': End
     '&mkp MB1': L Click
     '&mkp MB3': M Click
     '&mmv MOVE_UP': Mouse↑
@@ -87,7 +108,7 @@ parse_config:
     '&kp C_AL_TEXT_EDITOR': Editor
     '&kp K_CALCULATOR': Calc
     '&kp K_SCREENSAVER': Lock
-    '&printscreen_win': {t: Snip, h: Win+Sft+S}
+    '&hk_print': {t: Snip, h: Win+Sft+S}
     '&kp LANGUAGE_1': かな
     '&kp LANGUAGE_2': 英数
     '&kp KP_N0': '0'
