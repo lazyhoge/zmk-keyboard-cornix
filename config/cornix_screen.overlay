@@ -1,0 +1,25 @@
+/*
+ * What the status screen shows (boards/shields/cornix_screen). The only file to edit when a host or a layer is renamed.
+ *
+ * - BLE entries: one per profile, numbered like ble-hosts of host_map in cornix.keymap (0 is the first).
+ * - layer-names: in the order of the layers of cornix.keymap, its display-name (the node name where it has none).
+ * - kind: "private" is drawn blue, "work" orange.
+ * - After adding a character the fonts do not have yet, run scripts/gen-screen-fonts.sh.
+ *
+ * scripts/check-screen-map.sh (run by the tests workflow) fails when this and cornix.keymap disagree.
+ */
+
+/ {
+    cornix_screen_map: cornix_screen_map {
+        compatible = "cornix,screen-map";
+
+        layer-names = "Base", "Onishi", "num", "Symbols", "Navi", "Mouse", "Adjust", "appswin", "layer_8";
+
+        usb { usb; display-name = "USB"; kind = "private"; };
+        ble0 { ble-profile = <0>; display-name = "主力機"; kind = "private"; };
+        ble1 { ble-profile = <1>; display-name = "Fold5"; kind = "private"; };
+        ble2 { ble-profile = <2>; display-name = "職場ノート"; kind = "work"; };
+        ble3 { ble-profile = <3>; display-name = "職場の開発機"; kind = "work"; };
+        ble4 { ble-profile = <4>; display-name = "Mac"; kind = "private"; };
+    };
+};

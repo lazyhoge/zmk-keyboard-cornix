@@ -1,0 +1,47 @@
+description: |
+  What the status screen (boards/shields/cornix_screen) calls things. Advertisements carry numbers only (they are not
+  encrypted), so the names live here. One node, in config/cornix_screen.overlay.
+
+  Example:
+
+    cornix_screen_map: cornix_screen_map {
+        compatible = "cornix,screen-map";
+        layer-names = "Base", "Symbols";
+        usb  { usb;               display-name = "USB";   kind = "private"; };
+        ble0 { ble-profile = <0>; display-name = "Desk";  kind = "private"; };
+        ble1 { ble-profile = <1>; display-name = "Work";  kind = "work"; };
+    };
+
+  scripts/check-screen-map.sh fails when this table and config/cornix.keymap disagree.
+
+compatible: "cornix,screen-map"
+
+include: base.yaml
+
+properties:
+  layer-names:
+    type: string-array
+    required: true
+    description: |
+      One name per layer, in the order of the keymap: its display-name, or the node name where it has none.
+
+child-binding:
+  description: One host the keyboard can send to.
+  properties:
+    display-name:
+      type: string
+      required: true
+      description: Shown large on the band. Long names are drawn in a smaller size to stay on one line.
+    kind:
+      type: string
+      required: true
+      enum:
+        - "private"
+        - "work"
+      description: Colour of the band (private = blue, work = orange).
+    usb:
+      type: boolean
+      description: This entry is the USB endpoint.
+    ble-profile:
+      type: int
+      description: This entry is the BLE profile with this number (0 is the first one of the host_map in cornix.keymap).
