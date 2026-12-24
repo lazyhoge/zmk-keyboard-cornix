@@ -1,0 +1,22 @@
+#include "../behavior_keymap.dtsi"
+
+&host_pick { /delete-property/ ble-profiles; };
+
+&kscan {
+    events = <
+        ZMK_MOCK_PRESS(0,2,100)
+        ZMK_MOCK_RELEASE(0,2,50)
+        ZMK_MOCK_PRESS(0,0,100)
+        ZMK_MOCK_PRESS(1,0,100)
+        ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_PRESS(1,0,100)
+        ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_PRESS(1,0,100)
+        ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_PRESS(1,0,100)
+        ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_RELEASE(0,0,100)
+        ZMK_MOCK_PRESS(2,0,100)
+        ZMK_MOCK_RELEASE(2,0,50)
+    >;
+};

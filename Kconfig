@@ -41,3 +41,26 @@ config CORNIX_BT_LEGACY_PAIRING_CENTRAL
     bool "Accept LE legacy pairing in the central role"
     default y
     depends on ZMK_BLE_MOUSE_HOST && BT_SMP_SC_PAIR_ONLY
+
+# ---- Host picking with the knob and the status screen link (one block, so the two lines of work merge easily) ----
+DT_COMPAT_CORNIX_BEHAVIOR_HOST_PICK := cornix,behavior-host-pick
+
+config CORNIX_BEHAVIOR_HOST_PICK
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_CORNIX_BEHAVIOR_HOST_PICK))
+    # The current host and its OS come from the host state; the loop of BLE profiles from the host map.
+    select CORNIX_HOST_STATE
+
+# Tells the status screen which host is selected and picked, in the advertisement of prospector-zmk-module.
+# Central only: it reads the keymap-side state. The call is added by patches/prospector/.
+config CORNIX_SCREEN_LINK
+    bool
+    default y
+    depends on ZMK_STATUS_ADVERTISEMENT && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+    select CORNIX_HOST_STATE
+
+# Test only: the port of the native_sim tests reports USB as ready.
+config CORNIX_PICK_TEST_USB_READY
+    bool "Test port: USB HID is ready"
+    default n
+    depends on CORNIX_HOST_TESTING

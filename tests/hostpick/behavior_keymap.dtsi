@@ -1,0 +1,53 @@
+#include "../hostkeys/host_map.dtsi"
+
+/*
+ * Layer 1 stands for Adjust. The pick behavior has no ble-binding / usb-binding here: the test port
+ * (tests/support/host_pick_port_test.c) logs "pick-test: ..." instead of switching.
+ *
+ * Matrix positions (4 columns):
+ *   0,0 hold Adjust   0,1 &ep USB   0,2 &ep BLE0   0,3 &ep BLE3
+ *   1,0 pick next     1,1 pick prev 1,2 &ep BLE2   1,3 &ep none      (same keys on both layers)
+ *   2,0 A             2,1 B         (markers: show that nothing else happened)
+ */
+
+/ {
+    behaviors {
+        host_pick: host_pick {
+            compatible = "cornix,behavior-host-pick";
+            #binding-cells = <1>;
+            layer = <1>;
+            ble-profiles = <5>;
+        };
+
+        host_pick_knob: host_pick_knob {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&host_pick HOST_PICK_NEXT>, <&host_pick HOST_PICK_PREV>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        base_layer: default_layer {
+            bindings = <
+                &mo 1                 &ep 1 0                &ep 2 0  &ep 2 3
+                &host_pick HOST_PICK_NEXT  &host_pick HOST_PICK_PREV  &ep 2 2  &ep 0 0
+                &kp A                 &kp B                  &none    &none
+            >;
+        };
+
+        adjust_layer: adjust_layer {
+            bindings = <
+                &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans
+            >;
+        };
+    };
+};
+
+&kscan {
+    rows = <3>;
+    columns = <4>;
+};

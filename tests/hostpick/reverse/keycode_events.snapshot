@@ -1,0 +1,6 @@
+pick: candidate BLE 4
+pick: candidate BLE 3
+pick: candidate none
+pick: switch BLE 3
+pressed: usage_page 0x07 keycode 0x05 implicit_mods 0x00 explicit_mods 0x00
+released: usage_page 0x07 keycode 0x05 implicit_mods 0x00 explicit_mods 0x00
