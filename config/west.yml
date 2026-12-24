@@ -16,6 +16,8 @@ manifest:
       url-base: https://github.com/mentaldesk
     - name: tadakado
       url-base: https://github.com/tadakado
+    - name: t-ogura
+      url-base: https://github.com/t-ogura
   projects:
     # Pinned instead of following main: oskey is built against ZMK internal APIs,
     # so with both on main an update of either one can break every build. Bump this
@@ -64,6 +66,11 @@ manifest:
     - name: zmk-ble-mouse-host
       remote: tadakado
       revision: 7ee4784193e41f830a9aa4b5583980ded5644e77
+    # Status over BLE advertising: the keyboard sends it, the status screen (boards/shields/cornix_screen) reads it.
+    # v2.2.3, pinned to a full SHA (MIT).
+    - name: prospector-zmk-module
+      remote: t-ogura
+      revision: 72a71aeea816eb0f86ffc5b108b267076ce5f0af
     #- name: zmk-dongle-screen
     #  remote: janpfischer
     #  revision: main
