@@ -1,0 +1,11 @@
+description: |
+  TEST ONLY. Raises zmk_endpoint_changed so native_sim tests can switch endpoint.
+  Only built with CONFIG_CORNIX_HOST_TESTING=y.
+
+    &ep 0 0   no endpoint
+    &ep 1 0   USB
+    &ep 2 3   BLE profile 3
+
+compatible: "cornix,behavior-test-endpoint"
+
+include: two_param.yaml

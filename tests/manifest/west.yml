@@ -1,0 +1,19 @@
+# West workspace for the native_sim tests (see .github/workflows/tests.yml).
+# Keep the zmk and oskey revisions identical to config/west.yml.
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: mentaldesk
+      url-base: https://github.com/mentaldesk
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: 08a86e6690e06399334f8f52eca558ff12a09fbd
+      import:
+        file: app/west.yml
+    - name: oskey
+      remote: mentaldesk
+      revision: 78658510090f60a63cbaf551145c66ad722d2980
+  self:
+    path: manifest

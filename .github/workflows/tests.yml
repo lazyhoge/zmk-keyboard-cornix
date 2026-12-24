@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: zmkfirmware/zmk-build-arm:4.1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that both manifests pin the same ZMK and oskey
+        run: |
+          pins() { grep -oE 'revision: [0-9a-f]{40}' "$1" | sort; }
+          [ "$(pins config/west.yml | wc -l)" -eq 2 ]
+          [ "$(pins config/west.yml)" = "$(pins tests/manifest/west.yml)" ]
+
+      - name: Cache west workspace
+        uses: actions/cache@v4
+        with:
+          path: |
+            tests/.west/
+            tests/zephyr/
+            tests/zmk/
+            tests/oskey/
+            tests/modules/
+            tests/bootloader/
+            tests/tools/
+          key: west-${{ hashFiles('tests/manifest/west.yml') }}
+
+      - name: Initialize west workspace
+        run: |
+          git config --global --add safe.directory "*"
+          [ -f tests/.west/config ] || west init -l tests/manifest/
+          cd tests && west update
+
+      - name: Run native_sim tests
+        run: |
+          git config --global --add safe.directory "*"
+          cd tests
+          cmake -P zephyr/share/zephyr-package/cmake/zephyr_export.cmake
+          cmake -P zephyr/share/zephyrunittest-package/cmake/zephyr_export.cmake
+          ZEPHYR_TOOLCHAIN_VARIANT=host \
+          ZMK_EXTRA_MODULES="$GITHUB_WORKSPACE" \
+          ZMK_SRC_DIR="$GITHUB_WORKSPACE/tests/zmk/app" \
+          zmk/app/run-test.sh "$GITHUB_WORKSPACE/tests/hostkeys"
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: tests/zmk/app/build/

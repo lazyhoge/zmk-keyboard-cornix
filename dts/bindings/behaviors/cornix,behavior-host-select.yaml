@@ -1,0 +1,12 @@
+description: |
+  Manual override of the host map for the current endpoint (kept in RAM only).
+
+    &host_sel HOST_OS OS_MAC     override the OS of the current host
+    &host_sel HOST_LAYOUT_TOG 0  toggle US/JIS for the current host
+    &host_sel HOST_AUTO 0        drop both overrides, back to the host map
+
+  Nothing happens while no endpoint is connected.
+
+compatible: "cornix,behavior-host-select"
+
+include: two_param.yaml

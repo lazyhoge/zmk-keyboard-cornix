@@ -1,0 +1,32 @@
+description: |
+  Host map: which OS and symbol layout (US/JIS) each endpoint is expected to be.
+
+  Every entry is a pair "<OS HOST_LAYOUT>", using OS_WIN/OS_MAC/OS_LIN from
+  <dt-bindings/zmk/oskey.h> and HOST_US/HOST_JIS from <dt-bindings/cornix/host.h>.
+
+  Example:
+
+    host_map: host_map {
+        compatible = "cornix,host-map";
+        default-host = <OS_LIN HOST_US>;
+        usb-host = <OS_LIN HOST_US>;
+        ble-hosts = <OS_LIN HOST_US>, <OS_WIN HOST_JIS>;
+    };
+
+  Only one node may exist.
+
+compatible: "cornix,host-map"
+
+include: base.yaml
+
+properties:
+  default-host:
+    type: array
+    required: true
+    description: Used for the USB and BLE profiles that have no entry, and until the first endpoint is known.
+  usb-host:
+    type: array
+    description: Entry for the USB endpoint. Falls back to default-host.
+  ble-hosts:
+    type: array
+    description: One entry per BLE profile, starting with profile 0. Missing profiles fall back to default-host.

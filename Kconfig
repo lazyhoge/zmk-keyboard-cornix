@@ -1,0 +1,34 @@
+DT_COMPAT_CORNIX_HOST_MAP := cornix,host-map
+DT_COMPAT_CORNIX_BEHAVIOR_HOST_SELECT := cornix,behavior-host-select
+DT_COMPAT_CORNIX_BEHAVIOR_LAYOUT_KEY := cornix,behavior-layout-key
+DT_COMPAT_CORNIX_BEHAVIOR_TEST_ENDPOINT := cornix,behavior-test-endpoint
+
+config CORNIX_BEHAVIOR_HOST_SELECT
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_CORNIX_BEHAVIOR_HOST_SELECT))
+
+config CORNIX_BEHAVIOR_LAYOUT_KEY
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_CORNIX_BEHAVIOR_LAYOUT_KEY))
+
+# Host state: maps the active endpoint (USB / BLE profile) to an OS and a symbol layout.
+config CORNIX_HOST_STATE
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_CORNIX_HOST_MAP)) || CORNIX_BEHAVIOR_HOST_SELECT || CORNIX_BEHAVIOR_LAYOUT_KEY
+    # The OS half of the state lives in oskey.
+    select ZMK_OSKEY_STATE
+
+config CORNIX_HOST_MAX_BLE_PROFILES
+    int "Number of BLE profiles that can hold a manual host override"
+    default 8
+    depends on CORNIX_HOST_STATE
+
+# Test only: lets native_sim tests raise zmk_endpoint_changed. Never enabled by a product build.
+config CORNIX_HOST_TESTING
+    bool "Build the test-only endpoint behavior"
+    default n
+
+config CORNIX_BEHAVIOR_TEST_ENDPOINT
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_CORNIX_BEHAVIOR_TEST_ENDPOINT))
+    depends on CORNIX_HOST_TESTING

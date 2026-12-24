@@ -1,0 +1,19 @@
+description: |
+  Presses the first binding when the current host uses a US layout and the
+  second one when it uses JIS. The release goes to the binding that was pressed.
+
+    host_key: host_key {
+        compatible = "cornix,behavior-layout-key";
+        #binding-cells = <0>;
+        bindings = <&kp AT_SIGN>, <&kp LBKT>;
+    };
+
+compatible: "cornix,behavior-layout-key"
+
+include: zero_param.yaml
+
+properties:
+  bindings:
+    type: phandle-array
+    required: true
+    description: Exactly two bindings, US then JIS.

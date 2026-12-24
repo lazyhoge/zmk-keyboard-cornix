@@ -7,3 +7,12 @@ result
 target
 
 firmware
+
+# native_sim test workspace (west update in tests/)
+/tests/.west/
+/tests/zephyr/
+/tests/zmk/
+/tests/oskey/
+/tests/modules/
+/tests/bootloader/
+/tests/tools/
