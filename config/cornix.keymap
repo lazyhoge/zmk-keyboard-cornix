@@ -58,7 +58,7 @@
             <OS_LIN HOST_US>,  // 0: hm-wks-01
             <OS_LIN HOST_US>,  // 1: Galaxy Z Fold5 (Android: Ctrl-based, so Linux)
             <OS_WIN HOST_US>,  // 2: work laptop (physically JIS, Windows is set to US)
-            <OS_LIN HOST_US>,  // 3: work dev machine, OS to be confirmed
+            <OS_LIN HOST_US>,  // 3: work dev machine (NixOS)
             <OS_MAC HOST_US>;  // 4: hm-laptop-01
     };
 
