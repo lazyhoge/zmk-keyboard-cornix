@@ -14,8 +14,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: mentaldesk
       url-base: https://github.com/mentaldesk
-    - name: tadakado
-      url-base: https://github.com/tadakado
+    - name: lazyhoge
+      url-base: https://github.com/lazyhoge
     - name: t-ogura
       url-base: https://github.com/t-ogura
   projects:
@@ -62,10 +62,13 @@ manifest:
       remote: mentaldesk
       revision: 78658510090f60a63cbaf551145c66ad722d2980
     # BLE mouse host (relays an external BLE mouse into the keyboard output). Pinned to a full SHA (MIT).
+    # Branch forward-keys of a fork of tadakado/zmk-ble-mouse-host: 7ee4784 + the key forwarding of
+    # chowdhuryaj/zmk-ble-mouse-host + fixes for the ELECOM IST PRO, whose buttons send keyboard shortcuts.
+    # Go back to tadakado once upstream forwards keys and handles the IST PRO.
     # No clone-depth: west cannot fetch a pinned SHA that is not a branch tip with --depth 1.
     - name: zmk-ble-mouse-host
-      remote: tadakado
-      revision: 7ee4784193e41f830a9aa4b5583980ded5644e77
+      remote: lazyhoge
+      revision: 36252974b094b4c9b350c120b0a22f04559a8d7f
     # Status over BLE advertising: the keyboard sends it, the status screen (boards/shields/cornix_screen) reads it.
     # v2.2.3, pinned to a full SHA (MIT).
     - name: prospector-zmk-module
