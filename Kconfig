@@ -41,3 +41,12 @@ config CORNIX_BT_LEGACY_PAIRING_CENTRAL
     bool "Accept LE legacy pairing in the central role"
     default y
     depends on ZMK_BLE_MOUSE_HOST && BT_SMP_SC_PAIR_ONLY
+
+# With BT_EXT_ADV (zmk-ble-mouse-host selects it), ZMK's attempt to keep advertising when a host of another
+# profile connects fails with -EALREADY and is never repeated, so the active profile's host cannot reconnect
+# (src/ble_adv_rearm.c has the details). Only where ZMK's host advertising exists: not on a split peripheral.
+config CORNIX_BLE_ADV_REARM
+    bool "Restore ZMK's advertising shortly after a host connects"
+    default y
+    depends on ZMK_BLE && BT_PERIPHERAL && BT_EXT_ADV
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL

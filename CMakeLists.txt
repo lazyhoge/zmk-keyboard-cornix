@@ -8,6 +8,8 @@ if ((NOT CONFIG_ZMK_SPLIT) OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
   target_sources_ifdef(CONFIG_CORNIX_BEHAVIOR_TEST_ENDPOINT app PRIVATE tests/support/behavior_test_endpoint.c)
 endif()
 
+target_sources_ifdef(CONFIG_CORNIX_BLE_ADV_REARM app PRIVATE src/ble_adv_rearm.c)
+
 # zmk-ble-mouse-host includes ZMK's own headers (<zmk/ble.h> ...) but its CMakeLists.txt does not add
 # ZMK's include directory, so its build fails. Add it here instead of forking the module.
 # Remove when the module does it itself.
